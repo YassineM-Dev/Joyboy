@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="index, follow">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+
+    <title>JOYBOY | Official Portfolio</title>
+    <meta name="description" content="Official portfolio and links for JOYBOY — Gaming, Editing & Content Creation.">
+
+    <!-- Open Graph / Social Sharing Metadata -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="JOYBOY | Official Portfolio">
+    <meta property="og:description" content="Official portfolio and links for JOYBOY — Gaming, Editing & Content Creation.">
+    <meta property="og:image" content="logo-share.jpg">
+
+    <link rel="icon" type="image/png" href="favicon.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="favicon.png">
+
+    <!-- Preload the hero animation only (it is the largest contentful paint) -->
+    <link rel="preload" as="image" href="banner.webp" fetchpriority="high">
+
+    <!-- DNS Prefetch & Preconnect for CDNs -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="style.css?v=7">
+</head>
+
+<body>
+    <!-- LOADING SCREEN -->
+    <div class="loader" id="loader">
+        <div class="loader-inner">
+            <div class="loader-circle-box">
+                <div class="loader-ring"></div>
+                <div class="loader-percentage" id="loader-percent">0%</div>
+            </div>
+            <div class="loader-progress-bar">
+                <div class="loader-progress-fill" id="loader-fill"></div>
+            </div>
+            <div class="loader-text">JOYBOY</div>
+        </div>
+    </div>
+
+    <!-- Particles Canvas -->
+    <canvas id="particles" aria-hidden="true"></canvas>
+
+    <!-- Main Content -->
+    <main class="container" id="main">
+
+        <!-- Banner -->
+        <header class="banner reveal">
+            <div class="banner-overlay"></div>
+            <img src="banner.webp" alt="JOYBOY Banner" width="760" height="298" loading="eager" decoding="async" fetchpriority="high">
+            <div class="banner-glow"></div>
+        </header>
+
+        <!-- Profile Section -->
+        <section class="profile reveal">
+            <div class="logo-wrapper">
+                <div class="logo-ring-outer"></div>
+                <div class="logo-ring-inner"></div>
+                <div class="logo">
+                    <img src="logo.webp" alt="JOYBOY Logo" width="240" height="240" loading="eager" decoding="async">
+                </div>
+            </div>
+            <h1 class="glitch" data-text="JOYBOY">JOYBOY</h1>
+            <div class="tagline">
+                <span class="tagline-icon"><i class="fas fa-gamepad" aria-hidden="true"></i></span>
+                <span>Gaming</span>
+                <span class="dot" aria-hidden="true"></span>
+                <span class="tagline-icon"><i class="fas fa-film" aria-hidden="true"></i></span>
+                <span>Editing</span>
+                <span class="dot" aria-hidden="true"></span>
+                <span class="tagline-icon"><i class="fas fa-video" aria-hidden="true"></i></span>
+                <span>Content Creator</span>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats" aria-label="Social Stats">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="4500">0</div>
+                    <div class="stat-label">TikTok</div>
+                </div>
+                <div class="stat-divider" aria-hidden="true"></div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="6500">0</div>
+                    <div class="stat-label">Instagram</div>
+                </div>
+                <div class="stat-divider" aria-hidden="true"></div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="600">0</div>
+                    <div class="stat-label">Discord Members</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Cards -->
+        <nav class="cards-wrapper" aria-label="Social Media & Store Links">
+
+            <!-- Store -->
+            <a href="Store/index.html" class="card reveal">
+                <div class="card-bg"></div>
+                <div class="card-content">
+                    <div class="icon store">
+                        <i class="fas fa-store" aria-hidden="true"></i>
+                        <div class="icon-pulse"></div>
+                    </div>
+                    <div class="text">
+                        <h2>Store</h2>
+                        <span>Presets, Packs, Diamonds &amp; Nitro</span>
+                    </div>
+                    <i class="fas fa-arrow-right arrow" aria-hidden="true"></i>
+                </div>
+                <div class="card-border"></div>
+            </a>
+
+            <!-- TikTok -->
+            <a href="https://tiktok.com/@king_joyboy17" target="_blank" rel="noopener noreferrer" class="card reveal">
+                <div class="card-bg"></div>
+                <div class="card-content">
+                    <div class="icon tiktok">
+                        <i class="fab fa-tiktok" aria-hidden="true"></i>
+                        <div class="icon-pulse"></div>
+                    </div>
+                    <div class="text">
+                        <h2>TikTok</h2>
+                        <span>@king_joyboy17</span>
+                    </div>
+                    <i class="fas fa-arrow-right arrow" aria-hidden="true"></i>
+                </div>
+                <div class="card-border"></div>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://instagram.com/joyboy_120fps" target="_blank" rel="noopener noreferrer" class="card reveal">
+                <div class="card-bg"></div>
+                <div class="card-content">
+                    <div class="icon instagram">
+                        <i class="fab fa-instagram" aria-hidden="true"></i>
+                        <div class="icon-pulse"></div>
+                    </div>
+                    <div class="text">
+                        <h2>Instagram</h2>
+                        <span>@joyboy_120fps</span>
+                    </div>
+                    <i class="fas fa-arrow-right arrow" aria-hidden="true"></i>
+                </div>
+                <div class="card-border"></div>
+            </a>
+
+            <!-- Discord -->
+            <a href="https://discord.gg/hg8tCag54G" target="_blank" rel="noopener noreferrer" class="card reveal">
+                <div class="card-bg"></div>
+                <div class="card-content">
+                    <div class="icon discord">
+                        <i class="fab fa-discord" aria-hidden="true"></i>
+                        <div class="icon-pulse"></div>
+                    </div>
+                    <div class="text">
+                        <h2>Discord Server</h2>
+                        <span>JOYBOY Community</span>
+                    </div>
+                    <i class="fas fa-arrow-right arrow" aria-hidden="true"></i>
+                </div>
+                <div class="card-border"></div>
+            </a>
+
+            <!-- YouTube -->
+            <a href="https://www.youtube.com/@JoyBoy.120fps" target="_blank" rel="noopener noreferrer" class="card reveal">
+                <div class="card-bg"></div>
+                <div class="card-content">
+                    <div class="icon youtube">
+                        <i class="fab fa-youtube" aria-hidden="true"></i>
+                        <div class="icon-pulse"></div>
+                    </div>
+                    <div class="text">
+                        <h2>YouTube</h2>
+                        <span>JOYBOY 120FPS</span>
+                    </div>
+                    <i class="fas fa-arrow-right arrow" aria-hidden="true"></i>
+                </div>
+                <div class="card-border"></div>
+            </a>
+
+        </nav>
+
+        <!-- Footer -->
+        <footer class="reveal">
+            <div class="footer-line"></div>
+            <div class="footer-content">
+                <div class="footer-brand">JOYBOY</div>
+                <div class="footer-socials">
+                    <a href="https://tiktok.com/@king_joyboy17" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://instagram.com/joyboy_120fps" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://discord.gg/hg8tCag54G" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                    <a href="https://www.youtube.com/@JoyBoy.120fps" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+                <div class="footer-copy">&copy; 2026 JOYBOY &bull; All Rights Reserved</div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Background Music (portfolio only) -->
+    <audio id="bgMusic" src="song.mp3" loop preload="none"></audio>
+    <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Play background music">
+        <span class="music-icon"><i class="fas fa-music" aria-hidden="true"></i></span>
+        <span class="music-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span class="music-label">Music</span>
+    </button>
+
+    <!-- Portfolio content (banner, profile photo, tagline, stats, links) -->
+    <script src="portfolio-data.js?v=7"></script>
+    <script src="portfolio.js?v=7"></script>
+
+    <!-- JavaScript -->
+    <script src="main.js?v=7"></script>
+</body>
+</html>
