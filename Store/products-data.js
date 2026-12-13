@@ -413,7 +413,7 @@ window.JB_PAYMENTS = [
     "title": "Binance",
     "tag": "Binance Pay / USDT",
     "desc": "Instant transfer via Binance Pay or USDT with zero fees. Send the screenshot in your ticket.",
-    "detail": "Binance ID in Discord ticket",
+    "detail": "1281735078",
     "fee": "",
     "icon": "fas fa-coins",
     "accent": "binance"
