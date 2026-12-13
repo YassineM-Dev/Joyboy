@@ -7,12 +7,12 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="robots" content="index, follow">
     <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
-    <title>JOYBOY STORE | Premium Gaming &amp; Digital Services</title>
-    <meta name="description" content="JOYBOY Store - Premiere Pro &amp; After Effects quality packs, AI plans (Gemini, ChatGPT, Claude), Free Fire diamonds and Discord Nitro. Pay with D17, Binance, Orange, Ooredoo, Bank or Visa.">
+    <title>JOYBOY STORE | Gaming &amp; Digital Services</title>
+    <meta name="description" content="JOYBOY Store — Premiere Pro &amp; After Effects packs, AI plans, Website Creation &amp; Discord services. Fast delivery in Tunisia &amp; worldwide.">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="JOYBOY STORE | Premium Gaming &amp; Digital Services">
-    <meta property="og:description" content="Editing packs, AI plans, Free Fire diamonds &amp; Discord Nitro. Fast 5-15 min delivery in Tunisia &amp; worldwide.">
+    <meta property="og:title" content="JOYBOY STORE | Gaming &amp; Digital Services">
+    <meta property="og:description" content="Editing packs, AI plans, Website Creation &amp; Discord setups. Fast delivery in DT or USD.">
     <meta property="og:image" content="../logo-share.jpg">
 
     <link rel="icon" type="image/png" href="../favicon.png" sizes="192x192">
@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 
-    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="style.css?v=11">
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
@@ -48,67 +48,116 @@
     <!-- Particles -->
     <canvas id="particles" aria-hidden="true"></canvas>
 
-    <!-- Header -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <!-- REDESIGNED MODERN TOP NAVBAR (PC + MOBILE)                     -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
     <header id="header">
-        <a href="../index.html" class="logo-link">
-            <div class="logo">JOY <span>BOY</span></div>
-        </a>
-        <nav id="nav">
-            <a href="#hero">Home</a>
-            <a href="#categories">Categories</a>
-            <a href="#trending">Best Sellers</a>
-            <a href="#quality-methods">Store</a>
-            <a href="#reviews">Reviews</a>
-            <a href="#payment">Payment</a>
-            <a href="#faq">FAQ</a>
-        </nav>
-        <div class="header-actions">
-            <button type="button" class="header-icon-btn" id="quickSearchBtn" aria-label="Search store" title="Search (Press /)">
-                <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
-            </button>
-
-            <button type="button" class="header-icon-btn" id="cartToggleBtn" aria-label="Open shopping cart" title="Shopping Cart">
-                <i class="fas fa-shopping-bag" aria-hidden="true"></i>
-                <span class="cart-count-badge" id="cartBadge" hidden>0</span>
-            </button>
-
-            <button type="button" class="auth-header-btn" id="authHeaderBtn" aria-label="Sign in">
-                <i class="fas fa-user-circle" aria-hidden="true"></i>
-                <span>Sign In</span>
-            </button>
-
-            <a href="https://discord.gg/jHq6Ye6Qhj" class="discord-btn" data-discord-link target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-discord"></i>
-                <span>Discord</span>
+        <div class="header-inner">
+            <a href="../index.html" class="logo-link" title="Back to JOYBOY Portfolio">
+                <span class="logo-mark" aria-hidden="true">JB</span>
+                <span class="logo">JOY <span>BOY</span></span>
+                <span class="logo-store-tag">STORE</span>
             </a>
-            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
-                <span></span><span></span><span></span>
-            </button>
+
+            <nav id="nav" class="nav-pill" aria-label="Primary navigation">
+                <a href="#hero" class="nav-link active" data-section="hero">Home</a>
+                <a href="#quality-methods" class="nav-link" data-section="quality-methods">Store</a>
+                <a href="#reviews" class="nav-link" data-section="reviews">Reviews</a>
+                <a href="#payment" class="nav-link" data-section="payment">Payment</a>
+                <a href="#faq" class="nav-link" data-section="faq">FAQ</a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="header-icon-btn hide-xs" id="quickSearchBtn" aria-label="Search store" title="Search (Press /)">
+                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                </button>
+
+                <button type="button" class="header-icon-btn" id="cartToggleBtn" aria-label="Open shopping cart" title="Cart">
+                    <i class="fas fa-shopping-bag" aria-hidden="true"></i>
+                    <span class="cart-count-badge" id="cartBadge" hidden>0</span>
+                </button>
+
+                <button type="button" class="auth-header-btn" id="authHeaderBtn" aria-label="Sign in">
+                    <i class="fas fa-user-circle" aria-hidden="true"></i>
+                    <span>Sign In</span>
+                </button>
+
+                <a href="https://discord.gg/jHq6Ye6Qhj" class="discord-btn" data-discord-link target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-discord" aria-hidden="true"></i>
+                    <span>Discord</span>
+                </a>
+
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </div>
     </header>
 
-    <!-- Mobile Nav -->
-    <div class="mobile-nav" id="mobileNav">
-        <a href="#hero" class="mobile-nav-link">Home</a>
-        <a href="#categories" class="mobile-nav-link">Categories</a>
-        <a href="#trending" class="mobile-nav-link">Best Sellers</a>
-        <a href="#quality-methods" class="mobile-nav-link">Store</a>
-        <a href="#reviews" class="mobile-nav-link">Reviews</a>
-        <a href="#payment" class="mobile-nav-link">Payment</a>
-        <a href="#faq" class="mobile-nav-link">FAQ</a>
-        <div class="mobile-nav-extras">
-            <button type="button" class="secondary-btn mobile-action-btn" id="mobileAuthBtn">
-                <i class="fas fa-user-circle" aria-hidden="true"></i>
-                <span id="mobileAuthLabel">Sign In (Google / Discord)</span>
-            </button>
-            <button type="button" class="main-btn mobile-action-btn" id="mobileCartBtn">
-                <i class="fas fa-shopping-bag" aria-hidden="true"></i>
-                <span>Cart (<span id="mobileCartCount">0</span>)</span>
-            </button>
-        </div>
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <!-- REDESIGNED SLIDE-OVER MOBILE DRAWER                            -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <div class="mobile-nav-backdrop" id="mobileNavBackdrop" aria-hidden="true">
+        <aside class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true" aria-label="Mobile menu">
+            <div class="mobile-drawer-head">
+                <a href="../index.html" class="logo-link">
+                    <span class="logo-mark" aria-hidden="true">JB</span>
+                    <span class="logo">JOY <span>BOY</span></span>
+                </a>
+                <button type="button" class="order-modal-close drawer-close-btn" id="mobileNavClose" aria-label="Close menu">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="mobile-drawer-body">
+                <button type="button" class="mobile-profile-card" id="mobileAuthBtn">
+                    <span class="mobile-profile-ic"><i class="fas fa-user-circle" aria-hidden="true"></i></span>
+                    <span class="mobile-profile-meta">
+                        <strong id="mobileAuthLabel">Sign In</strong>
+                        <small id="mobileAuthSub">Google or Discord</small>
+                    </span>
+                    <i class="fas fa-chevron-right mobile-profile-arrow" aria-hidden="true"></i>
+                </button>
+
+                <div class="mobile-drawer-label">CATEGORIES</div>
+                <div class="mobile-cat-grid">
+                    <button type="button" class="mobile-cat-chip" data-mobile-cat="premiere"><i class="fas fa-film"></i><span>Premiere</span></button>
+                    <button type="button" class="mobile-cat-chip" data-mobile-cat="aftereffects"><i class="fas fa-wand-magic-sparkles"></i><span>After FX</span></button>
+                    <button type="button" class="mobile-cat-chip" data-mobile-cat="packs"><i class="fas fa-box-open"></i><span>Packs</span></button>
+                    <button type="button" class="mobile-cat-chip" data-mobile-cat="ai"><i class="fas fa-robot"></i><span>AI Plans</span></button>
+                    <button type="button" class="mobile-cat-chip" data-mobile-cat="website"><i class="fas fa-code"></i><span>Websites</span></button>
+                    <button type="button" class="mobile-cat-chip" data-mobile-cat="discord"><i class="fab fa-discord"></i><span>Discord</span></button>
+                </div>
+
+                <div class="mobile-drawer-label">MENU</div>
+                <div class="mobile-links-list">
+                    <a href="#hero" class="mobile-nav-link"><i class="fas fa-house"></i> Home</a>
+                    <a href="#quality-methods" class="mobile-nav-link"><i class="fas fa-store"></i> All Products</a>
+                    <a href="#reviews" class="mobile-nav-link"><i class="fas fa-star"></i> Reviews</a>
+                    <a href="#payment" class="mobile-nav-link"><i class="fas fa-wallet"></i> Payment</a>
+                    <a href="#faq" class="mobile-nav-link"><i class="fas fa-circle-question"></i> FAQ</a>
+                    <a href="../index.html" class="mobile-nav-link"><i class="fas fa-id-badge"></i> Portfolio</a>
+                </div>
+
+                <div class="mobile-drawer-footer">
+                    <button type="button" class="main-btn mobile-action-btn" id="mobileCartBtn">
+                        <i class="fas fa-shopping-bag" aria-hidden="true"></i>
+                        <span>Cart (<span id="mobileCartCount">0</span>)</span>
+                    </button>
+                    <div class="mobile-socials">
+                        <a href="https://tiktok.com/@king_joyboy17" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="social-pill tiktok"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://instagram.com/joyboy_120fps" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-pill instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://discord.gg/hg8tCag54G" target="_blank" rel="noopener noreferrer" aria-label="Discord" class="social-pill discord"><i class="fab fa-discord"></i></a>
+                        <a href="https://www.youtube.com/@JoyBoy.120fps" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="social-pill youtube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </aside>
     </div>
 
-    <!-- Hero -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <!-- COMPACT HERO                                                   -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
     <section class="hero" id="hero">
         <div class="announcement-pill reveal" id="storeAnnouncement" hidden>
             <i class="fas fa-bullhorn" aria-hidden="true"></i>
@@ -118,150 +167,95 @@
         <div class="hero-content">
             <div class="hero-status-pill reveal">
                 <span class="live-dot" aria-hidden="true"></span>
-                <span>ONLINE NOW &bull; 5–15 MIN DELIVERY</span>
+                <span>ONLINE &bull; 5–15 MIN DELIVERY</span>
             </div>
-            <h1 class="reveal">PREMIUM GAMING<br><span class="hero-accent">DIGITAL STORE</span></h1>
-            <p class="reveal">Editing packs, AI plans, Free Fire diamonds &amp; Discord Nitro. Pay easily in DT or USD.</p>
+            <h1 class="reveal">JOYBOY <span class="hero-accent">STORE</span></h1>
+            <p class="reveal">Editing Packs &bull; AI Plans &bull; Website Creation &bull; Discord</p>
             <div class="hero-actions reveal">
                 <a href="#quality-methods" class="main-btn">
-                    <i class="fas fa-bag-shopping"></i>
-                    Browse Store
+                    <i class="fas fa-bag-shopping" aria-hidden="true"></i>
+                    Shop Now
                 </a>
                 <a href="https://discord.gg/jHq6Ye6Qhj" data-discord-link target="_blank" rel="noopener noreferrer" class="secondary-btn">
-                    <i class="fab fa-discord"></i>
-                    Join Discord
+                    <i class="fab fa-discord" aria-hidden="true"></i>
+                    Discord
                 </a>
-            </div>
-            <div class="hero-stats reveal">
-                <div class="hero-stat">
-                    <i class="fas fa-box-open"></i>
-                    <span id="heroProductCount">34+ Products</span>
-                </div>
-                <div class="hero-stat">
-                    <i class="fas fa-users"></i>
-                    <span>1000+ Clients</span>
-                </div>
-                <div class="hero-stat">
-                    <i class="fas fa-star"></i>
-                    <span>5.0 Verified Rating</span>
-                </div>
-                <div class="hero-stat">
-                    <i class="fas fa-shield-halved"></i>
-                    <span>100% Official</span>
-                </div>
-            </div>
-        </div>
-        <div class="hero-scroll-indicator">
-            <div class="scroll-arrow"></div>
-        </div>
-    </section>
-
-    <!-- Trust & Guarantees Strip -->
-    <section class="trust-strip-section">
-        <div class="trust-grid">
-            <div class="trust-card reveal">
-                <div class="trust-icon"><i class="fas fa-bolt" aria-hidden="true"></i></div>
-                <div>
-                    <h4>Fast Delivery</h4>
-                    <p>Orders delivered in 5–15 min via Discord.</p>
-                </div>
-            </div>
-            <div class="trust-card reveal">
-                <div class="trust-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></div>
-                <div>
-                    <h4>100% Official &amp; Safe</h4>
-                    <p>Verified top-ups &amp; official account plans.</p>
-                </div>
-            </div>
-            <div class="trust-card reveal">
-                <div class="trust-icon"><i class="fas fa-wallet" aria-hidden="true"></i></div>
-                <div>
-                    <h4>Tunisia &amp; Global Pay</h4>
-                    <p>D17, Binance, Orange, Ooredoo, Bank &amp; Visa.</p>
-                </div>
-            </div>
-            <div class="trust-card reveal">
-                <div class="trust-icon"><i class="fas fa-gift" aria-hidden="true"></i></div>
-                <div>
-                    <h4>Free V5 Bonus Gift</h4>
-                    <p>Buy 2+ quality methods, get V5 free.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Visual Category Hub -->
-    <section id="categories" class="compact-section">
-        <div class="section-header reveal">
-            <div class="section-tag">CATEGORIES</div>
-            <h1 class="section-title">Browse By Category</h1>
-        </div>
-        <div class="cat-hub-grid" data-category-hub></div>
-    </section>
-
-    <!-- Trending / Best Sellers -->
-    <section id="trending" class="compact-section">
-        <div class="section-header reveal">
-            <div class="section-tag">POPULAR NOW</div>
-            <h1 class="section-title">Best Sellers</h1>
-            <p class="section-desc">Most ordered services this week — click any card for full details.</p>
-        </div>
-        <div class="cards trending-cards" data-trending-grid></div>
-    </section>
-
-    <!-- Promo Code Strip -->
-    <section class="promo-strip-section" id="promoStrip" hidden>
-        <div class="promo-strip-card reveal active">
-            <div class="promo-strip-left">
-                <span class="promo-strip-badge"><i class="fas fa-ticket" aria-hidden="true"></i> PROMO CODE</span>
-                <p id="promoStripText">Use code <strong>JOYBOY10</strong> in cart for <strong>10% OFF</strong>!</p>
-            </div>
-            <button type="button" class="main-btn promo-copy-btn" id="promoCopyBtn">
-                <i class="fas fa-copy" aria-hidden="true"></i>
-                <span id="promoCopyCode">JOYBOY10</span>
-            </button>
-        </div>
-    </section>
-
-    <!-- Full Catalogue -->
-    <section id="quality-methods">
-        <div class="section-header reveal">
-            <div class="section-tag">FULL CATALOGUE</div>
-            <h1 class="section-title">All Services</h1>
-            <p class="section-desc">Premiere Pro, After Effects, AI plans, Free Fire diamonds &amp; Discord upgrades.</p>
-        </div>
-
-        <!-- Category Filter -->
-        <div class="filter-bar reveal" id="filterBar">
-            <button class="filter-btn active" data-filter="all">All <span class="filter-count" data-count="all"></span></button>
-            <button class="filter-btn" data-filter="premiere">Premiere Pro <span class="filter-count" data-count="premiere"></span></button>
-            <button class="filter-btn" data-filter="aftereffects">After Effects <span class="filter-count" data-count="aftereffects"></span></button>
-            <button class="filter-btn" data-filter="packs">Packs <span class="filter-count" data-count="packs"></span></button>
-            <button class="filter-btn" data-filter="ai">AI <span class="filter-count" data-count="ai"></span></button>
-            <button class="filter-btn" data-filter="diamond">Diamonds <span class="filter-count" data-count="diamond"></span></button>
-            <button class="filter-btn" data-filter="discord">Discord <span class="filter-count" data-count="discord"></span></button>
-            <button class="filter-btn filter-fav-btn" data-filter="favorites"><i class="fas fa-heart" aria-hidden="true"></i> Saved <span class="filter-count" data-count="favorites">0</span></button>
-        </div>
-
-        <!-- Store Tools: Search, Sort & Currency Toggle -->
-        <div class="store-tools reveal">
-            <div class="store-search-wrap">
-                <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
-                <input type="search" id="storeSearch" placeholder="Search presets, AI, diamonds, Nitro... (Press /)" aria-label="Search products">
-                <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Clear search" hidden>
-                    <i class="fas fa-times" aria-hidden="true"></i>
+                <button type="button" class="hero-promo-chip" id="promoCopyBtn" hidden>
+                    <i class="fas fa-ticket" aria-hidden="true"></i>
+                    <span>CODE: <strong id="promoCopyCode">JOYBOY10</strong> <em id="promoCopyPct">-10%</em></span>
                 </button>
             </div>
-            <div class="store-controls-wrap">
-                <select id="storeSort" class="store-select" aria-label="Sort products">
-                    <option value="default">Sort: Featured</option>
-                    <option value="price-asc">Price: Low to High</option>
-                    <option value="price-desc">Price: High to Low</option>
-                </select>
-                <div class="currency-switch" id="currencyToggle" role="group" aria-label="Currency display">
-                    <button type="button" class="curr-btn active" data-curr="both">$ | DT</button>
-                    <button type="button" class="curr-btn" data-curr="usd">$ USD</button>
-                    <button type="button" class="curr-btn" data-curr="dt">DT TND</button>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <!-- STORE CATALOGUE (ORGANIZED CLEANLY BY CATEGORY)                -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <section id="quality-methods" class="catalogue-section">
+        <!-- Sticky Category Tabs + Search / Currency Bar -->
+        <div class="catalog-controls-shell">
+            <div class="filter-bar" id="filterBar" role="tablist" aria-label="Product categories">
+                <button type="button" class="filter-btn active" data-filter="all">
+                    <i class="fas fa-border-all" aria-hidden="true"></i>
+                    <span>All</span>
+                    <span class="filter-count" data-count="all"></span>
+                </button>
+                <button type="button" class="filter-btn" data-filter="premiere">
+                    <i class="fas fa-film" aria-hidden="true"></i>
+                    <span>Premiere Pro</span>
+                    <span class="filter-count" data-count="premiere"></span>
+                </button>
+                <button type="button" class="filter-btn" data-filter="aftereffects">
+                    <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+                    <span>After Effects</span>
+                    <span class="filter-count" data-count="aftereffects"></span>
+                </button>
+                <button type="button" class="filter-btn" data-filter="packs">
+                    <i class="fas fa-box-open" aria-hidden="true"></i>
+                    <span>Packs</span>
+                    <span class="filter-count" data-count="packs"></span>
+                </button>
+                <button type="button" class="filter-btn" data-filter="ai">
+                    <i class="fas fa-robot" aria-hidden="true"></i>
+                    <span>AI</span>
+                    <span class="filter-count" data-count="ai"></span>
+                </button>
+                <button type="button" class="filter-btn" data-filter="website">
+                    <i class="fas fa-code" aria-hidden="true"></i>
+                    <span>Websites</span>
+                    <span class="filter-count" data-count="website"></span>
+                </button>
+                <button type="button" class="filter-btn" data-filter="discord">
+                    <i class="fab fa-discord" aria-hidden="true"></i>
+                    <span>Discord</span>
+                    <span class="filter-count" data-count="discord"></span>
+                </button>
+                <button type="button" class="filter-btn filter-fav-btn" data-filter="favorites">
+                    <i class="fas fa-heart" aria-hidden="true"></i>
+                    <span>Saved</span>
+                    <span class="filter-count" data-count="favorites">0</span>
+                </button>
+            </div>
+
+            <div class="store-tools">
+                <div class="store-search-wrap">
+                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                    <input type="search" id="storeSearch" placeholder="Search products..." aria-label="Search products">
+                    <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Clear search" hidden>
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="store-controls-wrap">
+                    <select id="storeSort" class="store-select" aria-label="Sort products">
+                        <option value="default">Featured</option>
+                        <option value="price-asc">Price: Low → High</option>
+                        <option value="price-desc">Price: High → Low</option>
+                    </select>
+                    <div class="currency-switch" id="currencyToggle" role="group" aria-label="Currency">
+                        <button type="button" class="curr-btn active" data-curr="both">$ | DT</button>
+                        <button type="button" class="curr-btn" data-curr="usd">$</button>
+                        <button type="button" class="curr-btn" data-curr="dt">DT</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -269,24 +263,27 @@
         <!-- Live Search / Filter Status & Empty State -->
         <div class="store-results-bar" id="storeResultsBar" hidden>
             <span id="storeResultsText"></span>
-            <button type="button" class="results-reset-btn" id="resetFiltersInline">Reset filters</button>
+            <button type="button" class="results-reset-btn" id="resetFiltersInline">Show All</button>
         </div>
 
         <div class="store-empty-state" id="storeEmptyState" hidden>
             <div class="store-empty-icon"><i class="fas fa-search" aria-hidden="true"></i></div>
             <h3 id="storeEmptyTitle">No matching products</h3>
-            <p id="storeEmptyDesc">Try a different keyword or browse all categories.</p>
+            <p id="storeEmptyDesc">Try another keyword or reset filters.</p>
             <button type="button" class="main-btn" id="resetFiltersBtn">
                 <i class="fas fa-rotate-left" aria-hidden="true"></i>
-                Show All Products
+                Show All
             </button>
         </div>
 
         <!-- Premiere Pro -->
         <section class="quality" data-category="premiere">
             <div class="quality-header reveal">
-                <i class="fas fa-film"></i>
-                <h2>Premiere Pro</h2>
+                <div class="quality-title-group">
+                    <span class="cat-icon-box"><i class="fas fa-film" aria-hidden="true"></i></span>
+                    <h2>Premiere Pro</h2>
+                </div>
+                <span class="cat-sub-pill">Buy 2+ &rarr; V5 Free</span>
             </div>
             <div class="cards" data-grid="premiere"></div>
         </section>
@@ -294,8 +291,11 @@
         <!-- After Effects -->
         <section class="quality" data-category="aftereffects">
             <div class="quality-header reveal">
-                <i class="fas fa-wand-magic-sparkles"></i>
-                <h2>After Effects</h2>
+                <div class="quality-title-group">
+                    <span class="cat-icon-box orange"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i></span>
+                    <h2>After Effects</h2>
+                </div>
+                <span class="cat-sub-pill">CC &bull; Shakes &bull; FX</span>
             </div>
             <div class="cards" data-grid="aftereffects"></div>
         </section>
@@ -303,8 +303,11 @@
         <!-- Packs -->
         <section class="quality" data-category="packs">
             <div class="quality-header reveal">
-                <i class="fas fa-box-open"></i>
-                <h2>All My Packs</h2>
+                <div class="quality-title-group">
+                    <span class="cat-icon-box gold"><i class="fas fa-box-open" aria-hidden="true"></i></span>
+                    <h2>Full Packs</h2>
+                </div>
+                <span class="cat-sub-pill">All-in-One Bundles</span>
             </div>
             <div class="cards" data-grid="packs"></div>
         </section>
@@ -312,49 +315,47 @@
         <!-- AI -->
         <section class="quality" id="ai" data-category="ai">
             <div class="quality-header reveal">
-                <i class="fas fa-robot"></i>
-                <h2>AI Plans</h2>
-            </div>
-            <div class="diamond-note reveal">
-                <i class="fas fa-circle-info"></i>
-                <span>Google One (Gemini), ChatGPT &amp; Claude &bull; Official activation on your account</span>
+                <div class="quality-title-group">
+                    <span class="cat-icon-box cyan"><i class="fas fa-robot" aria-hidden="true"></i></span>
+                    <h2>AI Plans</h2>
+                </div>
+                <span class="cat-sub-pill">Official &bull; Your Account</span>
             </div>
             <div class="cards" data-grid="ai"></div>
         </section>
 
-        <!-- Free Fire Diamonds -->
-        <section class="quality" id="diamonds" data-category="diamond">
+        <!-- Website Creation -->
+        <section class="quality" id="websites" data-category="website">
             <div class="quality-header reveal">
-                <i class="fas fa-gem"></i>
-                <h2>Free Fire Diamonds</h2>
+                <div class="quality-title-group">
+                    <span class="cat-icon-box emerald"><i class="fas fa-code" aria-hidden="true"></i></span>
+                    <h2>Website Creation</h2>
+                </div>
+                <span class="cat-sub-pill">Portfolio &bull; Store Sites</span>
             </div>
-            <div class="diamond-note reveal">
-                <i class="fas fa-circle-info"></i>
-                <span>Official top-up &bull; UID only &bull; Delivered in 5-15 minutes</span>
-            </div>
-            <div class="cards" data-grid="diamond"></div>
+            <div class="cards" data-grid="website"></div>
         </section>
 
         <!-- Discord -->
         <section class="quality" id="discord" data-category="discord">
             <div class="quality-header reveal">
-                <i class="fab fa-discord"></i>
-                <h2>Discord</h2>
-            </div>
-            <div class="diamond-note reveal">
-                <i class="fas fa-circle-info"></i>
-                <span>Nitro &amp; Level 3 Server Boosts &bull; Activated safely in minutes</span>
+                <div class="quality-title-group">
+                    <span class="cat-icon-box blurple"><i class="fab fa-discord" aria-hidden="true"></i></span>
+                    <h2>Discord</h2>
+                </div>
+                <span class="cat-sub-pill">Server Setup &bull; Nitro &bull; Boosts</span>
             </div>
             <div class="cards" data-grid="discord"></div>
         </section>
     </section>
 
-    <!-- Verified Reviews / Vouches -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <!-- REVIEWS                                                        -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
     <section id="reviews" class="reviews-section">
-        <div class="section-header reveal">
-            <div class="section-tag">CLIENT VOUCHES</div>
-            <h1 class="section-title">Customer Reviews</h1>
-            <p class="section-desc">Rated 5.0 / 5 by gamers and editors across Tunisia &amp; worldwide.</p>
+        <div class="section-header compact reveal">
+            <div class="section-tag">5.0 ★ VERIFIED</div>
+            <h2 class="section-title">Reviews</h2>
         </div>
 
         <div class="reviews-grid" data-reviews-grid></div>
@@ -367,61 +368,38 @@
         </div>
     </section>
 
-    <!-- Payment Methods -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <!-- PAYMENT METHODS (COMPACT)                                      -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
     <section id="payment" class="payment">
-        <div class="section-header reveal">
+        <div class="section-header compact reveal">
             <div class="section-tag">PAYMENT</div>
-            <h1 class="section-title">How To Pay</h1>
-            <p class="section-desc">Pick a payment method and send your receipt in a Discord ticket.</p>
+            <h2 class="section-title">Pay Easily</h2>
         </div>
 
         <div class="payment-grid" data-payment-grid></div>
 
-        <!-- Recharge card fee calculator (Orange & Ooredoo) -->
         <div class="fee-calc reveal">
             <div class="fee-calc-head">
-                <i class="fas fa-calculator"></i>
-                <span>Orange / Ooredoo recharge card fee</span>
+                <i class="fas fa-calculator" aria-hidden="true"></i>
+                <span>Orange / Ooredoo (+25% fee)</span>
             </div>
-            <label for="feeAmount">Your order amount (DT)</label>
             <div class="fee-calc-row">
-                <input id="feeAmount" type="number" min="1" step="0.5" value="20" inputmode="decimal">
-                <div class="fee-calc-out">Buy a card of <strong id="feeResult">25 DT</strong></div>
+                <input id="feeAmount" type="number" min="1" step="0.5" value="20" inputmode="decimal" aria-label="Order amount in DT">
+                <span class="fee-unit">DT</span>
+                <span class="fee-arrow">&rarr;</span>
+                <div class="fee-calc-out">Card: <strong id="feeResult">25 DT</strong></div>
             </div>
-            <p class="fee-calc-note">Recharge cards include <strong>+25%</strong> fee (20 DT order = 25 DT card).</p>
-        </div>
-
-        <div class="payment-steps">
-            <div class="step reveal">
-                <span class="step-num">01</span>
-                <h4>Pick items</h4>
-                <p>Select a product or bundle items in your cart.</p>
-            </div>
-            <div class="step reveal">
-                <span class="step-num">02</span>
-                <h4>Pay</h4>
-                <p>D17, Binance, Orange/Ooredoo (+25%), Bank or Visa.</p>
-            </div>
-            <div class="step reveal">
-                <span class="step-num">03</span>
-                <h4>Receive</h4>
-                <p>Send receipt in Discord — delivered in 5-15 min.</p>
-            </div>
-        </div>
-
-        <div class="payment-cta reveal">
-            <a href="https://discord.gg/jHq6Ye6Qhj" data-discord-link class="main-btn" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-discord"></i>
-                Pay &amp; Confirm on Discord
-            </a>
         </div>
     </section>
 
-    <!-- FAQ Section -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <!-- FAQ (COMPACT)                                                  -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
     <section id="faq" class="faq-section">
-        <div class="section-header reveal">
+        <div class="section-header compact reveal">
             <div class="section-tag">FAQ</div>
-            <h1 class="section-title">Quick Answers</h1>
+            <h2 class="section-title">Quick Help</h2>
         </div>
 
         <div class="faq-list">
@@ -431,7 +409,7 @@
                     <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
                 </button>
                 <div class="faq-answer">
-                    <p>Delivered in <strong>5 to 15 minutes</strong> after receipt verification in your Discord ticket.</p>
+                    <p><strong>5–15 minutes</strong> after sending your receipt in a Discord ticket.</p>
                 </div>
             </div>
 
@@ -441,27 +419,27 @@
                     <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
                 </button>
                 <div class="faq-answer">
-                    <p><strong>D17</strong>, <strong>Binance</strong>, <strong>Orange / Ooredoo</strong> (+25% fee), <strong>Bank Transfer</strong>, and <strong>Visa / Mastercard</strong>.</p>
+                    <p><strong>D17</strong>, <strong>Binance</strong>, <strong>Orange / Ooredoo</strong> (+25%), <strong>Bank Transfer</strong> &amp; <strong>Visa</strong>.</p>
                 </div>
             </div>
 
             <div class="faq-item reveal">
                 <button class="faq-question" type="button" aria-expanded="false">
-                    <span><i class="fas fa-robot"></i> Are AI plans, Diamonds &amp; Nitro official?</span>
+                    <span><i class="fas fa-shield-halved"></i> Are AI plans &amp; Discord services official?</span>
                     <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
                 </button>
                 <div class="faq-answer">
-                    <p>Yes — 100% official subscriptions &amp; top-ups activated directly on your account (official price +10%).</p>
+                    <p>Yes — 100% official subscriptions &amp; custom builds activated safely on your own account or server.</p>
                 </div>
             </div>
 
             <div class="faq-item reveal">
                 <button class="faq-question" type="button" aria-expanded="false">
-                    <span><i class="fas fa-gift"></i> How to get the V5 Gift?</span>
+                    <span><i class="fas fa-gift"></i> How to get V5 Free?</span>
                     <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
                 </button>
                 <div class="faq-answer">
-                    <p>Add <strong>2+ quality methods</strong> to your cart and get <strong>V5</strong> free automatically.</p>
+                    <p>Add <strong>2+ quality methods</strong> to your cart — <strong>V5</strong> unlocks free automatically.</p>
                 </div>
             </div>
         </div>
@@ -529,7 +507,7 @@
             </div>
 
             <div class="pd-related" id="pdRelatedWrap" hidden>
-                <h4>Related Services</h4>
+                <h4>More in this category</h4>
                 <div class="pd-related-grid" id="pdRelatedGrid"></div>
             </div>
         </div>
@@ -550,7 +528,7 @@
                 <input type="text" id="revAuthor" class="order-pay-select auth-input" placeholder="@username">
 
                 <label class="order-field-label" for="revProduct">Service Bought</label>
-                <input type="text" id="revProduct" class="order-pay-select auth-input" placeholder="e.g. V3.1 / 1060 Diamonds / Nitro">
+                <input type="text" id="revProduct" class="order-pay-select auth-input" placeholder="e.g. V3.1 / Store Website / Discord Setup">
 
                 <label class="order-field-label">Rating</label>
                 <div class="star-picker" id="revStarPicker" role="radiogroup" aria-label="Rating">
@@ -611,8 +589,8 @@
                 </button>
 
                 <div class="auth-perks">
-                    <span><i class="fas fa-check-circle" aria-hidden="true"></i> Instant ticket fill</span>
-                    <span><i class="fas fa-check-circle" aria-hidden="true"></i> Saved favorites</span>
+                    <span><i class="fas fa-check-circle" aria-hidden="true"></i> Auto-fill tickets</span>
+                    <span><i class="fas fa-check-circle" aria-hidden="true"></i> Favorites</span>
                     <span><i class="fas fa-check-circle" aria-hidden="true"></i> Order history</span>
                 </div>
             </div>
@@ -649,7 +627,7 @@
             <button type="button" class="order-modal-close" id="orderModalClose" aria-label="Close order window">
                 <i class="fas fa-times" aria-hidden="true"></i>
             </button>
-            <div class="order-modal-badge">QUICK ORDER TICKET</div>
+            <div class="order-modal-badge">QUICK ORDER</div>
             <h3 id="orderModalTitle">Order Summary</h3>
             <div class="order-summary-box">
                 <div class="order-summary-row">
@@ -670,13 +648,11 @@
                 </div>
             </div>
 
-            <!-- Smart Category Delivery Target (Free Fire UID / AI Email) -->
             <div id="orderExtraWrap" hidden>
-                <label class="order-field-label" id="orderExtraLabel" for="orderExtraInput">Player UID / Account (optional)</label>
-                <input type="text" id="orderExtraInput" class="order-pay-select auth-input" placeholder="e.g. 1234567890">
+                <label class="order-field-label" id="orderExtraLabel" for="orderExtraInput">Project / Account Details (optional)</label>
+                <input type="text" id="orderExtraInput" class="order-pay-select auth-input" placeholder="e.g. Brand name or account email">
             </div>
 
-            <!-- Promo Code Input -->
             <div class="coupon-box" id="orderCouponWrap">
                 <div class="coupon-row">
                     <input type="text" id="orderCouponInput" class="order-pay-select auth-input coupon-input" placeholder="Promo code (e.g. JOYBOY10)">
@@ -685,12 +661,12 @@
                 <div class="coupon-status" id="orderCouponStatus" hidden></div>
             </div>
 
-            <label class="order-field-label" for="orderPaySelect">Choose your payment method</label>
+            <label class="order-field-label" for="orderPaySelect">Payment method</label>
             <select id="orderPaySelect" class="order-pay-select"></select>
 
             <div class="order-pay-info" id="orderPayInfo"></div>
 
-            <label class="order-field-label" for="orderTicketMsg">Ready-to-paste Discord Ticket</label>
+            <label class="order-field-label" for="orderTicketMsg">Discord Ticket Message</label>
             <textarea id="orderTicketMsg" class="order-ticket-msg" rows="4" readonly></textarea>
 
             <div class="order-modal-actions order-modal-btn-row">
@@ -713,8 +689,8 @@
         <aside class="side-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
             <div class="drawer-header">
                 <div>
-                    <div class="order-modal-badge">MULTI-ITEM CHECKOUT</div>
-                    <h3 id="cartDrawerTitle">Your Cart</h3>
+                    <div class="order-modal-badge">CART</div>
+                    <h3 id="cartDrawerTitle">Your Order</h3>
                 </div>
                 <button type="button" class="order-modal-close drawer-close-btn" id="cartDrawerClose" aria-label="Close cart">
                     <i class="fas fa-times" aria-hidden="true"></i>
@@ -722,7 +698,6 @@
             </div>
 
             <div class="drawer-body">
-                <!-- V5 Free Gift Tracker -->
                 <div class="v5-gift-tracker" id="v5GiftTracker" hidden>
                     <div class="v5-gift-text">
                         <i class="fas fa-gift" aria-hidden="true"></i>
@@ -731,12 +706,9 @@
                     <div class="v5-gift-bar"><span id="v5GiftFill"></span></div>
                 </div>
 
-                <!-- Cart Items List -->
                 <div class="cart-items-list" id="cartItemsList"></div>
 
-                <!-- Cart Checkout Area -->
                 <div class="cart-checkout-box" id="cartCheckoutBox" hidden>
-                    <!-- Promo Code in Cart -->
                     <div class="coupon-box">
                         <div class="coupon-row">
                             <input type="text" id="cartCouponInput" class="order-pay-select auth-input coupon-input" placeholder="Promo code (e.g. JOYBOY10)">
@@ -745,10 +717,9 @@
                         <div class="coupon-status" id="cartCouponStatus" hidden></div>
                     </div>
 
-                    <!-- Smart UID / Account Input when relevant items are in cart -->
                     <div id="cartExtraWrap" hidden>
-                        <label class="order-field-label" id="cartExtraLabel" for="cartExtraInput">Free Fire UID / Account Email (optional)</label>
-                        <input type="text" id="cartExtraInput" class="order-pay-select auth-input" placeholder="e.g. UID or email">
+                        <label class="order-field-label" id="cartExtraLabel" for="cartExtraInput">Project / Account Details (optional)</label>
+                        <input type="text" id="cartExtraInput" class="order-pay-select auth-input" placeholder="e.g. Brand name, server or email">
                     </div>
 
                     <div class="cart-totals">
@@ -761,7 +732,7 @@
                             <strong id="cartSubtotalText">0$ | 0 DT</strong>
                         </div>
                         <div class="cart-total-row cart-bonus-row" id="cartGiftRow" hidden>
-                            <span><i class="fas fa-gift" aria-hidden="true"></i> Bonus Gift</span>
+                            <span><i class="fas fa-gift" aria-hidden="true"></i> Bonus</span>
                             <strong class="gift-text-green">V5 Quality (FREE)</strong>
                         </div>
                     </div>
@@ -771,7 +742,7 @@
 
                     <div class="order-pay-info" id="cartPayInfo"></div>
 
-                    <label class="order-field-label" for="cartTicketMsg">Ready-to-paste Discord Ticket</label>
+                    <label class="order-field-label" for="cartTicketMsg">Discord Ticket Message</label>
                     <textarea id="cartTicketMsg" class="order-ticket-msg" rows="4" readonly></textarea>
 
                     <div class="cart-checkout-actions">
@@ -814,7 +785,7 @@
                 </div>
 
                 <div class="account-discord-box">
-                    <label class="order-field-label" for="accountDiscordHandle">Discord Username (auto-filled in order tickets)</label>
+                    <label class="order-field-label" for="accountDiscordHandle">Discord Username</label>
                     <div class="account-handle-row">
                         <input type="text" id="accountDiscordHandle" class="order-pay-select auth-input" placeholder="@your_discord">
                         <button type="button" class="account-save-btn" id="accountSaveHandle">Save</button>
@@ -850,45 +821,51 @@
     <a href="https://discord.gg/jHq6Ye6Qhj" data-discord-link target="_blank" rel="noopener noreferrer" class="floating-support" aria-label="Discord live support">
         <span class="live-dot" aria-hidden="true"></span>
         <i class="fab fa-discord" aria-hidden="true"></i>
-        <span>Need Help?</span>
+        <span>Support</span>
     </a>
 
-    <!-- Footer / Contact -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <!-- FOOTER WITH SOCIAL MEDIA                                       -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
     <footer id="contact">
         <div class="footer-inner">
-            <div class="footer-cta reveal">
-                <div class="footer-icon"><i class="fab fa-discord"></i></div>
-                <h2>JOIN OUR DISCORD</h2>
-                <p>Open a ticket to purchase any service or ask questions.</p>
-                <a href="https://discord.gg/jHq6Ye6Qhj" data-discord-link class="main-btn" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-discord"></i>
-                    Open Ticket
-                </a>
-            </div>
-
             <div class="footer-columns">
-                <div class="footer-col">
+                <div class="footer-col footer-brand-col">
                     <a href="../index.html" class="footer-logo">JOY<span>BOY</span></a>
-                    <p class="footer-about">Premium editing packs, official AI subscriptions, Free Fire diamonds &amp; Discord Nitro — fast delivery across Tunisia &amp; worldwide.</p>
+                    <div class="footer-socials" aria-label="JOYBOY Social Media">
+                        <a href="https://tiktok.com/@king_joyboy17" target="_blank" rel="noopener noreferrer" class="social-pill tiktok" aria-label="TikTok" title="TikTok @king_joyboy17">
+                            <i class="fab fa-tiktok" aria-hidden="true"></i>
+                            <span>TikTok</span>
+                        </a>
+                        <a href="https://instagram.com/joyboy_120fps" target="_blank" rel="noopener noreferrer" class="social-pill instagram" aria-label="Instagram" title="Instagram @joyboy_120fps">
+                            <i class="fab fa-instagram" aria-hidden="true"></i>
+                            <span>Instagram</span>
+                        </a>
+                        <a href="https://discord.gg/hg8tCag54G" target="_blank" rel="noopener noreferrer" class="social-pill discord" aria-label="Discord Community" title="Discord Community">
+                            <i class="fab fa-discord" aria-hidden="true"></i>
+                            <span>Discord</span>
+                        </a>
+                        <a href="https://www.youtube.com/@JoyBoy.120fps" target="_blank" rel="noopener noreferrer" class="social-pill youtube" aria-label="YouTube" title="YouTube @JoyBoy.120fps">
+                            <i class="fab fa-youtube" aria-hidden="true"></i>
+                            <span>YouTube</span>
+                        </a>
+                    </div>
                 </div>
+
                 <div class="footer-col">
-                    <h5>Quick Links</h5>
-                    <a href="#categories">Categories</a>
-                    <a href="#trending">Best Sellers</a>
-                    <a href="#quality-methods">All Services</a>
-                    <a href="#reviews">Customer Reviews</a>
-                    <a href="#payment">How To Pay</a>
+                    <h5>Categories</h5>
+                    <div class="footer-link-grid">
+                        <a href="#quality-methods" data-footer-cat="premiere">Premiere Pro</a>
+                        <a href="#quality-methods" data-footer-cat="aftereffects">After Effects</a>
+                        <a href="#quality-methods" data-footer-cat="packs">Full Packs</a>
+                        <a href="#quality-methods" data-footer-cat="ai">AI Plans</a>
+                        <a href="#quality-methods" data-footer-cat="website">Websites</a>
+                        <a href="#quality-methods" data-footer-cat="discord">Discord</a>
+                    </div>
                 </div>
+
                 <div class="footer-col">
-                    <h5>Popular Services</h5>
-                    <a href="#quality-methods" data-footer-cat="premiere">Premiere Pro Quality</a>
-                    <a href="#quality-methods" data-footer-cat="aftereffects">After Effects FX</a>
-                    <a href="#ai">Gemini, ChatGPT &amp; Claude</a>
-                    <a href="#diamonds">Free Fire Diamonds</a>
-                    <a href="#discord">Discord Nitro &amp; Boosts</a>
-                </div>
-                <div class="footer-col">
-                    <h5>Accepted Payments</h5>
+                    <h5>Payments &amp; Ticket</h5>
                     <div class="footer-pay-pills">
                         <span>D17</span>
                         <span>Binance</span>
@@ -897,6 +874,10 @@
                         <span>Bank</span>
                         <span>Visa</span>
                     </div>
+                    <a href="https://discord.gg/jHq6Ye6Qhj" data-discord-link class="footer-ticket-btn" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-discord" aria-hidden="true"></i>
+                        Open Order Ticket
+                    </a>
                 </div>
             </div>
 
@@ -908,14 +889,14 @@
 
     <!-- Back to Top -->
     <button class="back-to-top" id="backToTop" aria-label="Back to top">
-        <i class="fas fa-arrow-up"></i>
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
     </button>
 
     <!-- Data + Auth + Storefront JavaScript -->
-    <script src="auth-config.js?v=10"></script>
-    <script src="auth.js?v=10"></script>
-    <script src="products-data.js?v=10"></script>
-    <script src="products.js?v=10"></script>
-    <script src="store.js?v=10"></script>
+    <script src="auth-config.js?v=11"></script>
+    <script src="auth.js?v=11"></script>
+    <script src="products-data.js?v=11"></script>
+    <script src="products.js?v=11"></script>
+    <script src="store.js?v=11"></script>
 </body>
 </html>

@@ -91,7 +91,7 @@ window.JBAuth = (function () {
             name: String(user.name || '').slice(0, 120),
             handle: String(user.handle || '').slice(0, 120),
             email: String(user.email || '').slice(0, 160),
-            avatar: String(user.avatar || '').slice(0, 500),
+            avatar: String(user.avatar || '').slice(0, 2000),
             verified: !!user.verified,
             signedInAt: user.signedInAt || new Date().toISOString(),
             lastSeenAt: new Date().toISOString(),
@@ -105,7 +105,8 @@ window.JBAuth = (function () {
                 fetch(cfg.firebaseDbUrl + '/accounts/' + encodeURIComponent(safeKey) + '.json', {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
+                    body: JSON.stringify(payload),
+                    keepalive: true
                 }).catch(function () {});
             } catch (e) {}
         }
@@ -115,10 +116,16 @@ window.JBAuth = (function () {
                 fetch('/api/public/account-sync', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
+                    body: JSON.stringify(payload),
+                    keepalive: true
                 }).catch(function () {});
             } catch (e) {}
         }
+    }
+
+    function syncCurrentUser() {
+        var existing = getUser();
+        if (existing) syncAccountRecord(existing);
     }
 
     function saveUser(user) {
@@ -445,11 +452,14 @@ window.JBAuth = (function () {
         writeJson(CART_KEY, Array.isArray(items) ? items : []);
     }
 
+    setTimeout(syncCurrentUser, 150);
+
     return {
         getConfig: getConfig,
         isLiveProvider: isLiveProvider,
         getRedirectUri: getRedirectUri,
         getUser: getUser,
+        syncCurrentUser: syncCurrentUser,
         updateUserProfile: updateUserProfile,
         signOut: signOut,
         onChange: onChange,

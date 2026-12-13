@@ -13,8 +13,8 @@ window.JBStore = (function () {
         { id: 'aftereffects', name: 'After Effects', short: 'CC, Shakes & FX', icon: 'fas fa-wand-magic-sparkles', accent: 'orange' },
         { id: 'packs', name: 'Full Packs', short: 'All-in-One Bundles', icon: 'fas fa-box-open', accent: 'gold' },
         { id: 'ai', name: 'AI Plans', short: 'Gemini, GPT & Claude', icon: 'fas fa-robot', accent: 'cyan' },
-        { id: 'diamond', name: 'Free Fire', short: 'Official Top-Up', icon: 'fas fa-gem', accent: 'emerald' },
-        { id: 'discord', name: 'Discord', short: 'Nitro & Boosts', icon: 'fab fa-discord', accent: 'blurple' }
+        { id: 'website', name: 'Website Creation', short: 'Portfolio & Store Sites', icon: 'fas fa-code', accent: 'emerald' },
+        { id: 'discord', name: 'Discord', short: 'Server Setup, Nitro & Boosts', icon: 'fab fa-discord', accent: 'blurple' }
     ];
 
     var CATEGORY_INCLUDES = {
@@ -38,15 +38,15 @@ window.JBStore = (function () {
             'Fast 5–15 min delivery directly on your account',
             'Full access to Pro / Premium AI features'
         ],
-        diamond: [
-            '100% official Free Fire top-up — zero ban risk',
-            'UID only — no password required',
-            'Delivered in 5–15 minutes after receipt check'
+        website: [
+            'Custom modern dark UI tailored to your brand',
+            '100% responsive across mobile, tablet & PC',
+            'Fast delivery, revisions & online hosting setup'
         ],
         discord: [
-            '100% official Discord Nitro / Level 3 Server Boosts',
-            'Fast activation inside your Discord ticket',
-            'Full duration guarantee & live support'
+            'Custom channels, roles, tickets & full bots setup',
+            '100% official Discord Nitro & Level 3 Server Boosts',
+            'Fast activation & live support inside your ticket'
         ]
     };
 
@@ -411,7 +411,6 @@ window.JBStore = (function () {
 
         card.appendChild(el('h3', '', m.title));
         if (m.tag) card.appendChild(el('span', 'payment-tag', m.tag));
-        if (m.desc) card.appendChild(el('p', '', m.desc));
         if (m.detail) {
             var detailBox = el('div', 'payment-detail');
             detailBox.appendChild(el('span', 'payment-detail-text', m.detail));
@@ -585,25 +584,19 @@ window.JBStore = (function () {
 
         var body = el('div', 'card-body');
 
-        var metaRow = el('div', 'card-meta-row');
-        var stockSpan = el('span', 'card-stock ' + (p.outOfStock ? 'oos' : 'in'));
-        stockSpan.innerHTML = '<span class="stock-dot"></span> ' + (p.outOfStock ? 'Out of stock' : 'In stock');
-        metaRow.appendChild(stockSpan);
-
-        var speedSpan = el('span', 'card-delivery');
-        speedSpan.innerHTML = '<i class="fas fa-bolt" aria-hidden="true"></i> 5-15m';
-        metaRow.appendChild(speedSpan);
-        body.appendChild(metaRow);
-
+        var titleRow = el('div', 'card-title-row');
         var heading = el('h3', 'card-title-link', p.title);
         heading.addEventListener('click', function () {
             if (typeof window.JBOpenProductModal === 'function') {
                 window.JBOpenProductModal(p.id);
             }
         });
-        body.appendChild(heading);
+        titleRow.appendChild(heading);
 
-        if (p.desc) body.appendChild(el('p', '', p.desc));
+        var stockDot = el('span', 'card-stock-dot ' + (p.outOfStock ? 'oos' : 'in'));
+        stockDot.title = p.outOfStock ? 'Out of stock' : 'In stock • 5-15m delivery';
+        titleRow.appendChild(stockDot);
+        body.appendChild(titleRow);
 
         var footer = el('div', 'card-footer');
         var priceWrap = el('div', 'price-wrap');

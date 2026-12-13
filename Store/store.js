@@ -67,24 +67,18 @@
     }
 
     var activeCoupons = window.JBStore.loadCoupons ? window.JBStore.loadCoupons() : [];
-    var promoStrip = document.getElementById('promoStrip');
-    var promoStripText = document.getElementById('promoStripText');
     var promoCopyBtn = document.getElementById('promoCopyBtn');
     var promoCopyCode = document.getElementById('promoCopyCode');
-    if (promoStrip && activeCoupons.length) {
+    var promoCopyPct = document.getElementById('promoCopyPct');
+    if (promoCopyBtn && activeCoupons.length) {
         var topCoupon = activeCoupons[0];
-        promoStrip.hidden = false;
-        if (promoStripText) {
-            promoStripText.innerHTML = 'Use promo code <strong></strong> at checkout for <strong>-' + topCoupon.percent + '% OFF</strong>!';
-            promoStripText.querySelector('strong').textContent = topCoupon.code;
-        }
+        promoCopyBtn.hidden = false;
         if (promoCopyCode) promoCopyCode.textContent = topCoupon.code;
-        if (promoCopyBtn) {
-            promoCopyBtn.addEventListener('click', function() {
-                copyTextSafe(topCoupon.code);
-                window.JBToast('Promo code "' + topCoupon.code + '" copied!');
-            });
-        }
+        if (promoCopyPct) promoCopyPct.textContent = '-' + topCoupon.percent + '%';
+        promoCopyBtn.addEventListener('click', function() {
+            copyTextSafe(topCoupon.code);
+            window.JBToast('Promo code "' + topCoupon.code + '" copied (-' + topCoupon.percent + '%)!');
+        });
     }
 
     // ── Loading Screen (snappy) ──
@@ -225,41 +219,81 @@
         activateReveals(document);
     }
 
-    // ── Header Scroll, Scroll Progress & Back to Top ──
+    // ── Header Scroll, Scroll Progress, Nav Scroll-Spy & Back to Top ──
     var header = document.getElementById('header');
     var backToTop = document.getElementById('backToTop');
     var scrollProgress = document.getElementById('scrollProgress');
+    var navLinks = document.querySelectorAll('#nav .nav-link');
+    var spyIds = ['hero', 'quality-methods', 'reviews', 'payment', 'faq'];
+
+    function updateNavScrollSpy() {
+        if (!navLinks.length) return;
+        var scrollPos = (window.scrollY || 0) + 150;
+        var activeId = 'hero';
+        for (var s = 0; s < spyIds.length; s++) {
+            var secEl = document.getElementById(spyIds[s]);
+            if (secEl && secEl.offsetTop <= scrollPos) activeId = spyIds[s];
+        }
+        for (var n = 0; n < navLinks.length; n++) {
+            navLinks[n].classList.toggle('active', navLinks[n].getAttribute('data-section') === activeId);
+        }
+    }
 
     window.addEventListener('scroll', function() {
         var y = window.scrollY || 0;
-        header.classList.toggle('scrolled', y > 80);
-        backToTop.classList.toggle('visible', y > 600);
+        header.classList.toggle('scrolled', y > 40);
+        backToTop.classList.toggle('visible', y > 500);
         if (scrollProgress) {
             var docH = document.documentElement.scrollHeight - window.innerHeight;
             var pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
             scrollProgress.style.width = pct + '%';
         }
+        updateNavScrollSpy();
     }, { passive: true });
+    updateNavScrollSpy();
 
     backToTop.addEventListener('click', function() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // ── Mobile Menu ──
+    // ── Redesigned Slide-Over Mobile Drawer ──
     var menuToggle = document.getElementById('menuToggle');
+    var mobileNavBackdrop = document.getElementById('mobileNavBackdrop');
     var mobileNav = document.getElementById('mobileNav');
+    var mobileNavClose = document.getElementById('mobileNavClose');
+
     function setMobileMenu(open) {
         menuToggle.classList.toggle('active', open);
         mobileNav.classList.toggle('open', open);
+        if (mobileNavBackdrop) {
+            mobileNavBackdrop.classList.toggle('active', open);
+            mobileNavBackdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+        }
         menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
         document.body.style.overflow = open ? 'hidden' : '';
     }
     menuToggle.addEventListener('click', function() {
         setMobileMenu(!mobileNav.classList.contains('open'));
     });
+    if (mobileNavClose) {
+        mobileNavClose.addEventListener('click', function() { setMobileMenu(false); });
+    }
+    if (mobileNavBackdrop) {
+        mobileNavBackdrop.addEventListener('click', function(ev) {
+            if (ev.target === mobileNavBackdrop) setMobileMenu(false);
+        });
+    }
     var mobileLinks = mobileNav.querySelectorAll('a');
     for (var m = 0; m < mobileLinks.length; m++) {
         mobileLinks[m].addEventListener('click', function() { setMobileMenu(false); });
+    }
+    var mobileCatChips = mobileNav.querySelectorAll('[data-mobile-cat]');
+    for (var mc = 0; mc < mobileCatChips.length; mc++) {
+        mobileCatChips[mc].addEventListener('click', function() {
+            var cat = this.getAttribute('data-mobile-cat') || 'all';
+            setMobileMenu(false);
+            window.JBSelectCategory(cat);
+        });
     }
 
     // ── Category Filter, Search, Favorites & Sort ──
@@ -309,7 +343,11 @@
         if (searchClearBtn) searchClearBtn.hidden = !query;
 
         for (var j = 0; j < filterBtns.length; j++) {
-            filterBtns[j].classList.toggle('active', filterBtns[j].getAttribute('data-filter') === currentFilter);
+            var isAct = filterBtns[j].getAttribute('data-filter') === currentFilter;
+            filterBtns[j].classList.toggle('active', isAct);
+            if (isAct && window.innerWidth <= 900 && filterBtns[j].scrollIntoView) {
+                try { filterBtns[j].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
+            }
         }
 
         var totalVisible = 0;
@@ -460,11 +498,11 @@
     } catch (e) {}
 
     // Unhide filtered sections when clicking direct anchor links
-    var anchorLinks = document.querySelectorAll('a[href="#diamonds"], a[href="#ai"], a[href="#discord"], a[href="#quality-methods"]');
+    var anchorLinks = document.querySelectorAll('a[href="#websites"], a[href="#ai"], a[href="#discord"], a[href="#quality-methods"]');
     for (var al = 0; al < anchorLinks.length; al++) {
         anchorLinks[al].addEventListener('click', function() {
             var href = this.getAttribute('href');
-            if (href === '#diamonds' || href === '#ai' || href === '#discord') {
+            if (href === '#websites' || href === '#ai' || href === '#discord') {
                 var targetSec = document.getElementById(href.slice(1));
                 if (targetSec && targetSec.style.display === 'none') {
                     currentFilter = 'all';
@@ -825,6 +863,7 @@
     var authHeaderBtn = document.getElementById('authHeaderBtn');
     var mobileAuthBtn = document.getElementById('mobileAuthBtn');
     var mobileAuthLabel = document.getElementById('mobileAuthLabel');
+    var mobileAuthSub = document.getElementById('mobileAuthSub');
     var authModal = document.getElementById('authModal');
     var authModalClose = document.getElementById('authModalClose');
     var authProviderStep = document.getElementById('authProviderStep');
@@ -1104,12 +1143,14 @@
             nameSpan.textContent = user.name;
             authHeaderBtn.appendChild(nameSpan);
 
-            if (mobileAuthLabel) mobileAuthLabel.textContent = user.name + ' (Profile)';
+            if (mobileAuthLabel) mobileAuthLabel.textContent = user.name;
+            if (mobileAuthSub) mobileAuthSub.textContent = user.handle || user.email || 'View Profile & Orders';
         } else {
             authHeaderBtn.className = 'auth-header-btn';
             authHeaderBtn.setAttribute('aria-label', 'Sign in with Google or Discord');
             authHeaderBtn.innerHTML = '<i class="fas fa-user-circle" aria-hidden="true"></i><span>Sign In</span>';
-            if (mobileAuthLabel) mobileAuthLabel.textContent = 'Sign In (Google / Discord)';
+            if (mobileAuthLabel) mobileAuthLabel.textContent = 'Sign In';
+            if (mobileAuthSub) mobileAuthSub.textContent = 'Google or Discord';
         }
         syncWishlistHearts();
         if (typeof refreshOrderModalDetails === 'function') refreshOrderModalDetails();
@@ -1171,7 +1212,7 @@
         var origUsd = 0;
         var origDt = 0;
         var qualityQty = 0;
-        var needsUid = false;
+        var needsWebsiteInfo = false;
         var needsAccount = false;
         var resolved = [];
         var safeCart = Array.isArray(cart) ? cart : [];
@@ -1185,7 +1226,7 @@
             origUsd += eff.usd * qty;
             origDt += eff.dt * qty;
             if (p.category === 'premiere' || p.category === 'aftereffects') qualityQty += qty;
-            if (p.category === 'diamond') needsUid = true;
+            if (p.category === 'website') needsWebsiteInfo = true;
             if (p.category === 'ai' || p.category === 'discord') needsAccount = true;
             resolved.push({ product: p, eff: eff, qty: qty });
         }
@@ -1203,7 +1244,7 @@
             totalDt: finalDt,
             qualityQty: qualityQty,
             v5Unlocked: qualityQty >= 2,
-            needsUid: needsUid,
+            needsWebsiteInfo: needsWebsiteInfo,
             needsAccount: needsAccount
         };
     }
@@ -1263,7 +1304,7 @@
         var totalStr = formatDualTotal(totals.totalUsd, totals.totalDt);
         var couponLine = cartCoupon ? ('\n• Promo Code: ' + cartCoupon.code + ' (-' + cartCoupon.percent + '%)') : '';
         var extraVal = cartExtraInput ? cartExtraInput.value.trim() : '';
-        var extraLine = extraVal ? ('\n• Delivery Info (UID/Account): ' + extraVal) : '';
+        var extraLine = extraVal ? ('\n• Details (Project/Account): ' + extraVal) : '';
 
         cartTicketMsg.value =
             'Hello JOYBOY! I would like to place an order:\n' +
@@ -1323,12 +1364,12 @@
         cartCheckoutBox.hidden = false;
 
         if (cartExtraWrap) {
-            var showExtra = totals.needsUid || totals.needsAccount;
+            var showExtra = totals.needsWebsiteInfo || totals.needsAccount;
             cartExtraWrap.hidden = !showExtra;
             if (showExtra && cartExtraLabel) {
-                cartExtraLabel.textContent = totals.needsUid && totals.needsAccount
-                    ? 'Free Fire UID & Account Email (optional)'
-                    : (totals.needsUid ? 'Free Fire Player UID (optional)' : 'Target Account Email / Discord (optional)');
+                cartExtraLabel.textContent = totals.needsWebsiteInfo && totals.needsAccount
+                    ? 'Website Brand / Target Account (optional)'
+                    : (totals.needsWebsiteInfo ? 'Website Brand / Style Note (optional)' : 'Target Account Email / Discord Server (optional)');
             }
         }
 
@@ -1571,7 +1612,7 @@
         var payLabel = chosen ? chosen.title : 'Discord Ticket';
         var couponLine = (!currentOrderItem.isGift && orderCoupon) ? ('\n• Promo Code: ' + orderCoupon.code + ' (-' + orderCoupon.percent + '%)') : '';
         var extraVal = orderExtraInput ? orderExtraInput.value.trim() : '';
-        var extraLine = extraVal ? ('\n• ' + (currentOrderItem.categoryId === 'diamond' ? 'Free Fire UID' : 'Target Account') + ': ' + extraVal) : '';
+        var extraLine = extraVal ? ('\n• ' + (currentOrderItem.categoryId === 'website' ? 'Project Info' : 'Target Account / Server') + ': ' + extraVal) : '';
 
         orderTicketMsg.value =
             'Hello JOYBOY! I would like to order:\n' +
@@ -1595,14 +1636,14 @@
         orderProdPrice.textContent = item.price;
         orderMoveToCart.hidden = !!item.isGift;
 
-        var needsExtra = item.categoryId === 'diamond' || item.categoryId === 'ai' || item.categoryId === 'discord';
+        var needsExtra = item.categoryId === 'website' || item.categoryId === 'ai' || item.categoryId === 'discord';
         if (orderExtraWrap) {
             orderExtraWrap.hidden = !needsExtra;
             if (needsExtra) {
                 var u = window.JBAuth ? window.JBAuth.getUser() : null;
-                if (item.categoryId === 'diamond') {
-                    orderExtraLabel.textContent = 'Free Fire Player UID (optional)';
-                    orderExtraInput.placeholder = 'e.g. 2489103745';
+                if (item.categoryId === 'website') {
+                    orderExtraLabel.textContent = 'Website Name / Style Note (optional)';
+                    orderExtraInput.placeholder = 'e.g. Brand name, colors, features...';
                     orderExtraInput.value = '';
                 } else {
                     orderExtraLabel.textContent = 'Target Account Email / Discord (optional)';

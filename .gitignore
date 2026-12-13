@@ -1,12 +1,7 @@
-# Local backup of the original 4K media (not needed by the website).
-# It is kept out of the repository so GitHub Pages stays small.
-_unused/
-
 # Standalone local Staff Desktop App (kept strictly local — never deployed)
 JoyboyStaffApp/
 
-# Editor / assistant scratch files
-.qoder/
+# Temp & editor scratch files
 _tmp*
 
 # OS / editor noise

@@ -15,10 +15,16 @@ img {
     user-select: none;
 }
 
+html {
+    overflow-x: clip;
+    max-width: 100%;
+}
+
 body {
     background: #030303;
     color: #fff;
-    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
     display: flex;
     justify-content: center;
     min-height: 100vh;

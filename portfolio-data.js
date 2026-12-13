@@ -27,7 +27,7 @@ window.JB_PORTFOLIO = {
      youtube, telegram, x, whatsapp, twitch, facebook or '' for red).
      footer = true also shows it in the footer icon row. */
   links: [
-    { id: 'store', title: 'Store', subtitle: 'Presets, Packs, Diamonds & Nitro', url: 'Store/index.html', icon: 'fas fa-store', accent: '', footer: false },
+    { id: 'store', title: 'Store', subtitle: 'Presets, Packs, Websites & Discord', url: 'Store/index.html', icon: 'fas fa-store', accent: '', footer: false },
     { id: 'tiktok', title: 'TikTok', subtitle: '@king_joyboy17', url: 'https://tiktok.com/@king_joyboy17', icon: 'fab fa-tiktok', accent: 'tiktok', footer: true },
     { id: 'instagram', title: 'Instagram', subtitle: '@joyboy_120fps', url: 'https://instagram.com/joyboy_120fps', icon: 'fab fa-instagram', accent: 'instagram', footer: true },
     { id: 'discord', title: 'Discord Server', subtitle: 'JOYBOY Community', url: 'https://discord.gg/hg8tCag54G', icon: 'fab fa-discord', accent: 'discord', footer: true },
