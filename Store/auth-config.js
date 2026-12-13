@@ -7,5 +7,5 @@ window.JB_AUTH_CONFIG = {
   discordClientId: '1581464306216599674',
   discordInviteUrl: 'https://discord.gg/jHq6Ye6Qhj',
   storeAnnouncement: '',
-  firebaseDbUrl: ''
+  firebaseDbUrl: 'https://joyboy-store-default-rtdb.firebaseio.com'
 };
