@@ -3,7 +3,7 @@
    ══════════════════════════════════════════════════════════════════ */
 window.JB_PORTFOLIO = {
   banner: { image: 'banner.webp', alt: 'JOYBOY Banner' },
-  profile: { image: 'logo.webp', alt: 'JOYBOY Logo' },
+  profile: { image: 'logo.png', alt: 'JOYBOY Logo' },
 
   /* Big glitch name under the profile photo */
   title: 'JOYBOY',
