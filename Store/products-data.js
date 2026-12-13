@@ -185,7 +185,8 @@ window.JB_PRODUCTS = [
     "category": "premiere",
     "title": "V3",
     "desc": "Premium Editing Quality.",
-    "price": "20$ | 60 DT",
+    "price": "10$ | 30 DT",
+    "icon": "fas fa-box-open",
     "image": "Quality/V3.webp"
   },
   {
@@ -193,18 +194,20 @@ window.JB_PRODUCTS = [
     "category": "premiere",
     "title": "V3.1",
     "desc": "Premium Editing Quality.",
-    "price": "25$ | 75 DT",
+    "price": "15$ | 45 DT",
+    "icon": "fas fa-box-open",
     "badge": "BEST",
     "badgeStyle": "hot",
-    "featured": true,
-    "image": "Quality/V3.1.webp"
+    "image": "Quality/V3.1.webp",
+    "featured": true
   },
   {
     "id": "v4",
     "category": "premiere",
     "title": "V4",
     "desc": "Advanced Premiere Method.",
-    "price": "20$ | 60 DT",
+    "price": "10$ | 30 DT",
+    "icon": "fas fa-box-open",
     "image": "Quality/V4.webp"
   },
   {
@@ -212,7 +215,8 @@ window.JB_PRODUCTS = [
     "category": "premiere",
     "title": "V4.1",
     "desc": "Updated Version.",
-    "price": "15$ | 45 DT",
+    "price": "5$ | 15 DT",
+    "icon": "fas fa-box-open",
     "image": "Quality/V4.1.webp"
   },
   {
@@ -230,7 +234,8 @@ window.JB_PRODUCTS = [
     "category": "premiere",
     "title": "V5.1",
     "desc": "Optimized Method.",
-    "price": "15$ | 45 DT",
+    "price": "5$ | 15 DT",
+    "icon": "fas fa-box-open",
     "image": "Quality/V5.1.webp"
   },
   {
@@ -246,7 +251,8 @@ window.JB_PRODUCTS = [
     "category": "premiere",
     "title": "V7",
     "desc": "Professional Quality.",
-    "price": "15$ | 45 DT",
+    "price": "10$ | 30 DT",
+    "icon": "fas fa-box-open",
     "image": "Quality/V7.webp"
   },
   {
@@ -254,7 +260,8 @@ window.JB_PRODUCTS = [
     "category": "premiere",
     "title": "V7.1",
     "desc": "Best Quality.",
-    "price": "20$ | 60 DT",
+    "price": "10$ | 30 DT",
+    "icon": "fas fa-box-open",
     "image": "Quality/V7.1.webp"
   },
   {
@@ -262,17 +269,19 @@ window.JB_PRODUCTS = [
     "category": "aftereffects",
     "title": "AE Best CC",
     "desc": "Professional Quality Method.",
-    "price": "25$ | 75 DT",
+    "price": "10$ | 30 DT",
+    "icon": "fas fa-box-open",
     "badge": "TOP",
-    "featured": true,
-    "image": "Quality/After Effect Best CC.webp"
+    "image": "Quality/After Effect Best CC.webp",
+    "featured": true
   },
   {
     "id": "ae-4k",
     "category": "aftereffects",
     "title": "AE 4K CC",
     "desc": "4K Quality Method.",
-    "price": "20$ | 60 DT",
+    "price": "10$ | 30 DT",
+    "icon": "fas fa-box-open",
     "image": "Quality/After Effect 4K CC.webp"
   },
   {
@@ -280,7 +289,8 @@ window.JB_PRODUCTS = [
     "category": "aftereffects",
     "title": "AE COLD CC",
     "desc": "Cold Quality Method.",
-    "price": "15$ | 45 DT",
+    "price": "5$ | 15 DT",
+    "icon": "fas fa-box-open",
     "image": "Quality/After Cold CC.webp"
   },
   {
@@ -288,7 +298,8 @@ window.JB_PRODUCTS = [
     "category": "aftereffects",
     "title": "AE JOYBOY CC",
     "desc": "Joyboy Quality Method.",
-    "price": "25$ | 75 DT",
+    "price": "10$ | 30 DT",
+    "icon": "fas fa-box-open",
     "badge": "NEW",
     "badgeStyle": "hot",
     "image": "Quality/After Cold CC.webp"
@@ -338,7 +349,8 @@ window.JB_PRODUCTS = [
     "category": "packs",
     "title": "Premiere Pro Full Pack",
     "desc": "Contains 20+ Quality presets, effects and more.",
-    "price": "150$ | 450 DT",
+    "price": "50$ | 150 DT",
+    "icon": "fas fa-box-open",
     "badge": "VALUE",
     "image": "Quality/Premiere Pro Pack.webp"
   },
@@ -347,7 +359,8 @@ window.JB_PRODUCTS = [
     "category": "packs",
     "title": "After Effect Full Pack",
     "desc": "Contains 100+ CC, shakes, zooms, transitions and more.",
-    "price": "100$ | 300 DT",
+    "price": "33$ | 100 DT",
+    "icon": "fas fa-box-open",
     "image": "Quality/After Effect Pack.webp"
   },
   {
@@ -355,11 +368,12 @@ window.JB_PRODUCTS = [
     "category": "packs",
     "title": "Full Pack",
     "desc": "The complete Joyboy Team full pack.",
-    "price": "250$ | 750 DT",
+    "price": "70$ | 210 DT",
+    "icon": "fas fa-box-open",
     "badge": "ULTIMATE",
     "badgeStyle": "hot",
-    "featured": true,
-    "image": "Quality/Full Pack.webp"
+    "image": "Quality/Full Pack.webp",
+    "featured": true
   }
 ];
 
