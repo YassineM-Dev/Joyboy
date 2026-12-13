@@ -401,17 +401,38 @@ window.JBStore = (function () {
 
     /* ── Payment Cards ───────────────────────────────────────────── */
 
-    function buildPaymentCard(m) {
-        var card = el('div', 'payment-card reveal');
+    function getDeliveryTypeLabel(p) {
+        if (!p) return 'Digital';
+        if (p.category === 'website') return 'Custom Site';
+        if (p.category === 'ai') return 'Official Plan';
+        if (p.category === 'discord') {
+            return (p.id === 'dc-nitro' || p.id === 'dc-boost') ? 'Official Plan' : 'Server Setup';
+        }
+        return 'Instant Pack';
+    }
 
+    function buildPaymentCard(m) {
+        var card = el('div', 'payment-card compact-pay-card reveal');
+
+        var top = el('div', 'pay-mini-top');
         var iconWrap = el('div', 'payment-icon' + (m.accent ? ' ' + m.accent : ''));
         var icon = el('i', m.icon || 'fas fa-credit-card');
         icon.setAttribute('aria-hidden', 'true');
         iconWrap.appendChild(icon);
-        card.appendChild(iconWrap);
+        top.appendChild(iconWrap);
 
-        card.appendChild(el('h3', '', m.title));
-        if (m.tag) card.appendChild(el('span', 'payment-tag', m.tag));
+        var headMeta = el('div', 'pay-mini-meta');
+        var titleRow = el('div', 'pay-mini-title-row');
+        titleRow.appendChild(el('h3', '', m.title));
+        if (m.fee) {
+            var shortFee = /25%/.test(m.fee) ? '+25%' : m.fee;
+            titleRow.appendChild(el('span', 'payment-fee-mini', shortFee));
+        }
+        headMeta.appendChild(titleRow);
+        if (m.tag) headMeta.appendChild(el('span', 'payment-tag', m.tag));
+        top.appendChild(headMeta);
+        card.appendChild(top);
+
         if (m.detail) {
             var detailBox = el('div', 'payment-detail');
             detailBox.appendChild(el('span', 'payment-detail-text', m.detail));
@@ -419,8 +440,8 @@ window.JBStore = (function () {
             var copyBtn = document.createElement('button');
             copyBtn.type = 'button';
             copyBtn.className = 'payment-copy-btn';
-            copyBtn.title = 'Copy to clipboard';
-            copyBtn.setAttribute('aria-label', 'Copy ' + m.title + ' payment detail');
+            copyBtn.title = 'Copy';
+            copyBtn.setAttribute('aria-label', 'Copy ' + m.title + ' details');
             var copyIcon = el('i', 'fas fa-copy');
             copyIcon.setAttribute('aria-hidden', 'true');
             copyBtn.appendChild(copyIcon);
@@ -442,15 +463,6 @@ window.JBStore = (function () {
             });
             detailBox.appendChild(copyBtn);
             card.appendChild(detailBox);
-        }
-
-        if (m.fee) {
-            var fee = el('div', 'payment-fee');
-            var plus = el('i', 'fas fa-plus');
-            plus.setAttribute('aria-hidden', 'true');
-            fee.appendChild(plus);
-            fee.appendChild(document.createTextNode(' ' + m.fee));
-            card.appendChild(fee);
         }
 
         return card;
@@ -510,6 +522,9 @@ window.JBStore = (function () {
             if (img.complete && img.naturalWidth) reveal();
             preview.appendChild(img);
 
+            var typePill = el('span', 'card-type-pill', getDeliveryTypeLabel(p));
+            preview.appendChild(typePill);
+
             var overlay = el('div', 'preview-overlay');
             overlay.innerHTML = '<span class="preview-pill"><i class="fas fa-eye" aria-hidden="true"></i> Quick View</span>';
             preview.appendChild(overlay);
@@ -524,6 +539,7 @@ window.JBStore = (function () {
         preview.appendChild(ring);
         if (p.amount) preview.appendChild(el('div', 'art-tile-figure', p.amount));
         if (p.caption) preview.appendChild(el('div', 'art-tile-caption', p.caption));
+        preview.appendChild(el('span', 'card-type-pill', getDeliveryTypeLabel(p)));
         var tileOverlay = el('div', 'preview-overlay');
         tileOverlay.innerHTML = '<span class="preview-pill"><i class="fas fa-eye" aria-hidden="true"></i> Details</span>';
         preview.appendChild(tileOverlay);
@@ -742,6 +758,7 @@ window.JBStore = (function () {
         getBuyUrl: getBuyUrl,
         CATEGORIES: CATEGORIES,
         categoryName: categoryName,
+        getDeliveryTypeLabel: getDeliveryTypeLabel,
         getCategoryIncludes: getCategoryIncludes,
         load: load,
         findById: findById,

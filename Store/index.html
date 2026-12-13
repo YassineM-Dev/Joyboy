@@ -22,8 +22,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 
-    <link rel="stylesheet" href="style.css?v=16">
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=17">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
 
@@ -154,30 +154,88 @@
     </div>
 
     <!-- ══════════════════════════════════════════════════════════════ -->
-    <!-- COMPACT HERO                                                   -->
+    <!-- SPLIT BENTO HERO (SPOTLIGHT + LOCAL PAYMENT TRUST)             -->
     <!-- ══════════════════════════════════════════════════════════════ -->
-    <section class="hero" id="hero">
+    <section class="hero hero-bento-wrap" id="hero">
         <div class="announcement-pill reveal" id="storeAnnouncement" hidden>
             <i class="fas fa-bullhorn" aria-hidden="true"></i>
             <span id="storeAnnouncementText"></span>
         </div>
 
-        <div class="hero-content">
-            <div class="hero-status-pill reveal">
-                <span class="live-dot" aria-hidden="true"></span>
-                <span>ONLINE &bull; 5–15 MIN DELIVERY</span>
+        <div class="hero-bento-grid">
+            <!-- Left: Interactive Featured Spotlight Carousel -->
+            <div class="hero-spotlight reveal" id="heroSpotlight">
+                <div class="spotlight-bg" id="spotlightBg" aria-hidden="true"></div>
+                <div class="spotlight-content">
+                    <div class="spotlight-top-pills">
+                        <span class="spotlight-cat-pill" id="spotlightCat">Website Creation</span>
+                        <span class="spotlight-type-pill" id="spotlightType">Custom Site</span>
+                        <span class="spotlight-badge-pill" id="spotlightBadge">BEST</span>
+                    </div>
+                    <h1 class="spotlight-title" id="spotlightTitle">Store Website</h1>
+                    <div class="spotlight-meta">
+                        <span class="spotlight-stars"><i class="fas fa-star" aria-hidden="true"></i> 5.0</span>
+                        <span>&bull;</span>
+                        <span id="spotlightSub">Custom Online Shop</span>
+                        <span>&bull;</span>
+                        <span>5–15 min</span>
+                    </div>
+                    <div class="spotlight-bottom">
+                        <div class="spotlight-price-wrap">
+                            <span class="spotlight-price" id="spotlightPrice">20$ | 60 DT</span>
+                            <span class="spotlight-extra" id="spotlightExtra" hidden></span>
+                        </div>
+                        <div class="spotlight-actions">
+                            <button type="button" class="main-btn spotlight-buy-btn" id="spotlightBuyBtn">
+                                <i class="fas fa-bolt" aria-hidden="true"></i>
+                                <span>Order Now</span>
+                            </button>
+                            <button type="button" class="secondary-btn spotlight-details-btn" id="spotlightDetailsBtn">
+                                <span>Details</span>
+                                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="spotlight-nav">
+                        <button type="button" class="spot-arrow" id="spotPrev" aria-label="Previous featured service">
+                            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                        </button>
+                        <div class="spot-dots" id="spotDots" aria-label="Spotlight slides"></div>
+                        <button type="button" class="spot-arrow" id="spotNext" aria-label="Next featured service">
+                            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
             </div>
-            <h1 class="reveal">JOYBOY <span class="hero-accent">STORE</span></h1>
-            <p class="reveal">Website Creation &bull; Discord &bull; AI Plans &bull; Editing Packs</p>
-            <div class="hero-actions reveal">
-                <a href="#quality-methods" class="main-btn">
-                    <i class="fas fa-bag-shopping" aria-hidden="true"></i>
-                    Shop Now
-                </a>
-                <a href="https://discord.gg/jHq6Ye6Qhj" data-discord-link target="_blank" rel="noopener noreferrer" class="secondary-btn">
-                    <i class="fab fa-discord" aria-hidden="true"></i>
-                    Discord
-                </a>
+
+            <!-- Right: Compact Local Payment & Trust Card -->
+            <div class="hero-trust-card reveal">
+                <div class="hero-status-pill">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    <span>Online &bull; 5–15 min delivery</span>
+                </div>
+                <h2>Websites, Discord, AI &amp; Editing Packs.</h2>
+                <p>Pay with Tunisian or global methods — verified &amp; delivered fast via Discord.</p>
+
+                <div class="hero-pay-icons" aria-label="Accepted payment methods">
+                    <span class="mini-pay-badge d17" title="D17"><i class="fas fa-wallet" aria-hidden="true"></i> D17</span>
+                    <span class="mini-pay-badge binance" title="Binance"><i class="fas fa-coins" aria-hidden="true"></i> Binance</span>
+                    <span class="mini-pay-badge orange" title="Orange"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i> Orange</span>
+                    <span class="mini-pay-badge ooredoo" title="Ooredoo"><i class="fas fa-sim-card" aria-hidden="true"></i> Ooredoo</span>
+                    <span class="mini-pay-badge bank" title="Bank Transfer"><i class="fas fa-building-columns" aria-hidden="true"></i> Bank</span>
+                    <span class="mini-pay-badge visa" title="Visa"><i class="fab fa-cc-visa" aria-hidden="true"></i> Visa</span>
+                </div>
+
+                <div class="hero-trust-actions">
+                    <a href="#quality-methods" class="main-btn hero-trust-cta">
+                        <i class="fas fa-bag-shopping" aria-hidden="true"></i>
+                        <span>Browse Store</span>
+                    </a>
+                    <a href="#payment" class="hero-how-link">
+                        <span>How to pay</span>
+                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
             </div>
         </div>
     </section>
@@ -394,15 +452,23 @@
     </section>
 
     <!-- ══════════════════════════════════════════════════════════════ -->
-    <!-- PAYMENT METHODS (COMPACT)                                      -->
+    <!-- PAYMENT METHODS (SUPER COMPACT)                                -->
     <!-- ══════════════════════════════════════════════════════════════ -->
     <section id="payment" class="payment">
         <div class="section-header compact reveal">
-            <div class="section-tag">PAYMENT</div>
-            <h2 class="section-title">Pay Easily</h2>
+            <div class="section-tag">Payment</div>
+            <h2 class="section-title">Payment Methods</h2>
         </div>
 
-        <div class="payment-grid" data-payment-grid></div>
+        <div class="order-flow-strip reveal" aria-label="Order process">
+            <span class="flow-step"><strong>1</strong> Pick service</span>
+            <i class="fas fa-chevron-right flow-sep" aria-hidden="true"></i>
+            <span class="flow-step"><strong>2</strong> Pay &amp; open ticket</span>
+            <i class="fas fa-chevron-right flow-sep" aria-hidden="true"></i>
+            <span class="flow-step done"><i class="fas fa-check" aria-hidden="true"></i> Delivered in 5–15m</span>
+        </div>
+
+        <div class="payment-grid compact-payment-grid" data-payment-grid></div>
 
         <div class="fee-calc reveal">
             <div class="fee-calc-head">
@@ -919,10 +985,10 @@
     </button>
 
     <!-- Data + Auth + Storefront JavaScript -->
-    <script src="auth-config.js?v=15"></script>
-    <script src="auth.js?v=15"></script>
-    <script src="products-data.js?v=15"></script>
-    <script src="products.js?v=15"></script>
-    <script src="store.js?v=15"></script>
+    <script src="auth-config.js?v=17"></script>
+    <script src="auth.js?v=17"></script>
+    <script src="products-data.js?v=17"></script>
+    <script src="products.js?v=17"></script>
+    <script src="store.js?v=17"></script>
 </body>
 </html>
