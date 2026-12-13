@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 
-    <link rel="stylesheet" href="style.css?v=12">
+    <link rel="stylesheet" href="style.css?v=13">
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
@@ -54,7 +54,6 @@
     <header id="header">
         <div class="header-inner">
             <a href="../index.html" class="logo-link" title="Back to JOYBOY Portfolio">
-                <span class="logo-mark" aria-hidden="true">JB</span>
                 <span class="logo">JOY <span>BOY</span></span>
                 <span class="logo-store-tag">STORE</span>
             </a>
@@ -101,7 +100,6 @@
         <aside class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true" aria-label="Mobile menu">
             <div class="mobile-drawer-head">
                 <a href="../index.html" class="logo-link">
-                    <span class="logo-mark" aria-hidden="true">JB</span>
                     <span class="logo">JOY <span>BOY</span></span>
                 </a>
                 <button type="button" class="order-modal-close drawer-close-btn" id="mobileNavClose" aria-label="Close menu">
@@ -180,10 +178,6 @@
                     <i class="fab fa-discord" aria-hidden="true"></i>
                     Discord
                 </a>
-                <button type="button" class="hero-promo-chip" id="promoCopyBtn" hidden>
-                    <i class="fas fa-ticket" aria-hidden="true"></i>
-                    <span>CODE: <strong id="promoCopyCode">JOYBOY10</strong> <em id="promoCopyPct">-10%</em></span>
-                </button>
             </div>
         </div>
     </section>
@@ -229,11 +223,6 @@
                     <i class="fas fa-box-open" aria-hidden="true"></i>
                     <span>Packs</span>
                     <span class="filter-count" data-count="packs"></span>
-                </button>
-                <button type="button" class="filter-btn filter-fav-btn" data-filter="favorites">
-                    <i class="fas fa-heart" aria-hidden="true"></i>
-                    <span>Saved</span>
-                    <span class="filter-count" data-count="favorites">0</span>
                 </button>
             </div>
 
@@ -653,14 +642,6 @@
                 <input type="text" id="orderExtraInput" class="order-pay-select auth-input" placeholder="e.g. Brand name or account email">
             </div>
 
-            <div class="coupon-box" id="orderCouponWrap">
-                <div class="coupon-row">
-                    <input type="text" id="orderCouponInput" class="order-pay-select auth-input coupon-input" placeholder="Promo code (e.g. JOYBOY10)">
-                    <button type="button" class="account-save-btn coupon-apply-btn" id="orderCouponApply">Apply</button>
-                </div>
-                <div class="coupon-status" id="orderCouponStatus" hidden></div>
-            </div>
-
             <label class="order-field-label" for="orderPaySelect">Payment method</label>
             <select id="orderPaySelect" class="order-pay-select"></select>
 
@@ -709,14 +690,6 @@
                 <div class="cart-items-list" id="cartItemsList"></div>
 
                 <div class="cart-checkout-box" id="cartCheckoutBox" hidden>
-                    <div class="coupon-box">
-                        <div class="coupon-row">
-                            <input type="text" id="cartCouponInput" class="order-pay-select auth-input coupon-input" placeholder="Promo code (e.g. JOYBOY10)">
-                            <button type="button" class="account-save-btn coupon-apply-btn" id="cartCouponApply">Apply</button>
-                        </div>
-                        <div class="coupon-status" id="cartCouponStatus" hidden></div>
-                    </div>
-
                     <div id="cartExtraWrap" hidden>
                         <label class="order-field-label" id="cartExtraLabel" for="cartExtraInput">Project / Account Details (optional)</label>
                         <input type="text" id="cartExtraInput" class="order-pay-select auth-input" placeholder="e.g. Brand name, server or email">
@@ -893,10 +866,10 @@
     </button>
 
     <!-- Data + Auth + Storefront JavaScript -->
-    <script src="auth-config.js?v=12"></script>
-    <script src="auth.js?v=12"></script>
-    <script src="products-data.js?v=12"></script>
-    <script src="products.js?v=12"></script>
-    <script src="store.js?v=12"></script>
+    <script src="auth-config.js?v=13"></script>
+    <script src="auth.js?v=13"></script>
+    <script src="products-data.js?v=13"></script>
+    <script src="products.js?v=13"></script>
+    <script src="store.js?v=13"></script>
 </body>
 </html>
