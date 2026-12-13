@@ -10,8 +10,8 @@ window.JB_PRODUCTS = [
     "desc": "Custom personal portfolio & links website, mobile responsive & deployed online.",
     "price": "5$ | 15 DT",
     "icon": "fas fa-id-card",
-    "amount": "5$",
-    "caption": "Portfolio"
+    "amount": "PORTFOLIO",
+    "caption": "Personal Bio & Links"
   },
   {
     "id": "web-portfolio-pro",
@@ -22,46 +22,48 @@ window.JB_PRODUCTS = [
     "badge": "POPULAR",
     "featured": true,
     "icon": "fas fa-laptop-code",
-    "amount": "10$",
-    "caption": "Pro Portfolio"
+    "amount": "PRO",
+    "caption": "Animated Portfolio"
   },
   {
     "id": "web-store",
     "category": "website",
     "title": "Store Website",
+    "extra": "(+Staff App +10$)",
     "desc": "Complete custom online store website with categories, cart, checkout & responsive design. (+Staff App available for +10$).",
     "price": "20$ | 60 DT",
     "badge": "BEST",
     "badgeStyle": "hot",
     "featured": true,
     "icon": "fas fa-store",
-    "amount": "20$",
-    "caption": "Store Website"
+    "amount": "STORE",
+    "caption": "Custom Online Shop"
   },
   {
     "id": "web-store-staff",
     "category": "website",
-    "title": "Store Website + Staff App",
+    "title": "Store Website (+Staff App)",
     "desc": "Full custom Store Website (20$) + Private Desktop Staff App (+10$) to manage products, prices & orders.",
     "price": "30$ | 90 DT",
     "badge": "PRO",
     "badgeStyle": "hot",
     "icon": "fas fa-desktop",
-    "amount": "20+10$",
-    "caption": "Store + Staff App"
+    "amount": "STORE PRO",
+    "caption": "Website & Staff App"
   },
   {
     "id": "dc-server-full",
     "category": "discord",
     "title": "Discord Server Full Setup",
+    "extra": "(5$ Channels + 10$ Bots)",
     "desc": "Complete Discord server build: Custom Channels & Roles (5$) + Full Bots & Tickets Setup (10$).",
     "price": "15$ | 45 DT",
     "badge": "BEST VALUE",
     "badgeStyle": "hot",
     "featured": true,
     "icon": "fab fa-discord",
-    "amount": "FULL",
-    "caption": "Channels 5$ + Bots 10$"
+    "amount": "FULL SETUP",
+    "caption": "Channels & Bots"
   },
   {
     "id": "dc-server-channels",
@@ -70,8 +72,8 @@ window.JB_PRODUCTS = [
     "desc": "Custom server design with organized categories, channels, roles, permissions & layout.",
     "price": "5$ | 15 DT",
     "icon": "fas fa-hashtag",
-    "amount": "5$",
-    "caption": "Channels Setup"
+    "amount": "CHANNELS",
+    "caption": "Roles & Layout"
   },
   {
     "id": "dc-server-bots",
@@ -80,8 +82,8 @@ window.JB_PRODUCTS = [
     "desc": "Complete bots setup: tickets, moderation, welcome, logs, auto-roles & anti-raid protection.",
     "price": "10$ | 30 DT",
     "icon": "fas fa-robot",
-    "amount": "10$",
-    "caption": "Bots Setup"
+    "amount": "BOTS",
+    "caption": "Tickets & Security"
   },
   {
     "id": "dc-nitro",
@@ -92,8 +94,8 @@ window.JB_PRODUCTS = [
     "badge": "POPULAR",
     "featured": true,
     "icon": "fab fa-discord",
-    "caption": "Nitro",
-    "amount": ""
+    "amount": "NITRO",
+    "caption": "Official Account"
   },
   {
     "id": "dc-boost",
@@ -102,7 +104,8 @@ window.JB_PRODUCTS = [
     "desc": "14 server boosts — pushes your server straight to level 3 (Official price +10%).",
     "price": "11$ | 33 DT",
     "icon": "fab fa-discord",
-    "caption": "Boost x14"
+    "amount": "LVL 3",
+    "caption": "14 Server Boosts"
   },
   {
     "id": "ai-google-one",
@@ -114,7 +117,7 @@ window.JB_PRODUCTS = [
     "featured": true,
     "icon": "fab fa-google",
     "amount": "GEMINI",
-    "caption": "Google One Pack"
+    "caption": "Google One 2TB"
   },
   {
     "id": "ai-chatgpt",
@@ -125,8 +128,8 @@ window.JB_PRODUCTS = [
     "badge": "HOT",
     "badgeStyle": "hot",
     "icon": "fas fa-robot",
-    "amount": "GPT",
-    "caption": "ChatGPT Plus"
+    "amount": "CHATGPT",
+    "caption": "Plus Plan"
   },
   {
     "id": "ai-claude",
@@ -138,7 +141,7 @@ window.JB_PRODUCTS = [
     "badgeStyle": "hot",
     "icon": "fas fa-brain",
     "amount": "CLAUDE",
-    "caption": "Claude Pro"
+    "caption": "Pro Plan"
   },
   {
     "id": "v1",

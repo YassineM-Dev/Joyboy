@@ -246,6 +246,7 @@ window.JBStore = (function () {
             title: p.title,
             category: p.category,
             categoryLabel: categoryName(p.category),
+            extra: p.extra || '',
             desc: p.desc || '',
             image: p.image || '',
             icon: p.icon || 'fas fa-box-open',
@@ -515,10 +516,12 @@ window.JBStore = (function () {
             return preview;
         }
 
-        preview.className = 'preview art-tile';
+        preview.className = 'preview art-tile cat-' + (p.category || 'default');
+        var ring = el('div', 'art-icon-ring');
         var icon = el('i', p.icon || 'fas fa-box-open');
         icon.setAttribute('aria-hidden', 'true');
-        preview.appendChild(icon);
+        ring.appendChild(icon);
+        preview.appendChild(ring);
         if (p.amount) preview.appendChild(el('div', 'art-tile-figure', p.amount));
         if (p.caption) preview.appendChild(el('div', 'art-tile-caption', p.caption));
         var tileOverlay = el('div', 'preview-overlay');
@@ -597,6 +600,10 @@ window.JBStore = (function () {
         stockDot.title = p.outOfStock ? 'Out of stock' : 'In stock • 5-15m delivery';
         titleRow.appendChild(stockDot);
         body.appendChild(titleRow);
+
+        if (p.extra) {
+            body.appendChild(el('div', 'card-extra', p.extra));
+        }
 
         var footer = el('div', 'card-footer');
         var priceWrap = el('div', 'price-wrap');

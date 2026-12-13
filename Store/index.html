@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 
-    <link rel="stylesheet" href="style.css?v=13">
+    <link rel="stylesheet" href="style.css?v=15">
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
@@ -267,74 +267,110 @@
 
         <!-- Website Creation -->
         <section class="quality" id="websites" data-category="website">
-            <div class="quality-header reveal">
+            <button type="button" class="quality-header" aria-expanded="false">
                 <div class="quality-title-group">
                     <span class="cat-icon-box emerald"><i class="fas fa-code" aria-hidden="true"></i></span>
                     <h2>Website Creation</h2>
+                    <span class="cat-count-badge" data-count="website">0</span>
                 </div>
-                <span class="cat-sub-pill">Portfolio &bull; Store Sites</span>
+                <div class="quality-header-right">
+                    <span class="cat-sub-pill">Portfolio &bull; Store Sites</span>
+                    <span class="quality-chevron"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
+                </div>
+            </button>
+            <div class="quality-body">
+                <div class="cards" data-grid="website"></div>
             </div>
-            <div class="cards" data-grid="website"></div>
         </section>
 
         <!-- Discord -->
         <section class="quality" id="discord" data-category="discord">
-            <div class="quality-header reveal">
+            <button type="button" class="quality-header" aria-expanded="false">
                 <div class="quality-title-group">
                     <span class="cat-icon-box blurple"><i class="fab fa-discord" aria-hidden="true"></i></span>
                     <h2>Discord</h2>
+                    <span class="cat-count-badge" data-count="discord">0</span>
                 </div>
-                <span class="cat-sub-pill">Server Setup &bull; Nitro &bull; Boosts</span>
+                <div class="quality-header-right">
+                    <span class="cat-sub-pill">Server Setup &bull; Nitro &bull; Boosts</span>
+                    <span class="quality-chevron"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
+                </div>
+            </button>
+            <div class="quality-body">
+                <div class="cards" data-grid="discord"></div>
             </div>
-            <div class="cards" data-grid="discord"></div>
         </section>
 
         <!-- AI -->
         <section class="quality" id="ai" data-category="ai">
-            <div class="quality-header reveal">
+            <button type="button" class="quality-header" aria-expanded="false">
                 <div class="quality-title-group">
                     <span class="cat-icon-box cyan"><i class="fas fa-robot" aria-hidden="true"></i></span>
                     <h2>AI Plans</h2>
+                    <span class="cat-count-badge" data-count="ai">0</span>
                 </div>
-                <span class="cat-sub-pill">Official &bull; Your Account</span>
+                <div class="quality-header-right">
+                    <span class="cat-sub-pill">Official &bull; Your Account</span>
+                    <span class="quality-chevron"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
+                </div>
+            </button>
+            <div class="quality-body">
+                <div class="cards" data-grid="ai"></div>
             </div>
-            <div class="cards" data-grid="ai"></div>
         </section>
 
         <!-- Premiere Pro -->
         <section class="quality" data-category="premiere">
-            <div class="quality-header reveal">
+            <button type="button" class="quality-header" aria-expanded="false">
                 <div class="quality-title-group">
                     <span class="cat-icon-box"><i class="fas fa-film" aria-hidden="true"></i></span>
                     <h2>Premiere Pro</h2>
+                    <span class="cat-count-badge" data-count="premiere">0</span>
                 </div>
-                <span class="cat-sub-pill">Buy 2+ &rarr; V5 Free</span>
+                <div class="quality-header-right">
+                    <span class="cat-sub-pill">Buy 2+ &rarr; V5 Free</span>
+                    <span class="quality-chevron"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
+                </div>
+            </button>
+            <div class="quality-body">
+                <div class="cards" data-grid="premiere"></div>
             </div>
-            <div class="cards" data-grid="premiere"></div>
         </section>
 
         <!-- After Effects -->
         <section class="quality" data-category="aftereffects">
-            <div class="quality-header reveal">
+            <button type="button" class="quality-header" aria-expanded="false">
                 <div class="quality-title-group">
                     <span class="cat-icon-box orange"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i></span>
                     <h2>After Effects</h2>
+                    <span class="cat-count-badge" data-count="aftereffects">0</span>
                 </div>
-                <span class="cat-sub-pill">CC &bull; Shakes &bull; FX</span>
+                <div class="quality-header-right">
+                    <span class="cat-sub-pill">CC &bull; Shakes &bull; FX</span>
+                    <span class="quality-chevron"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
+                </div>
+            </button>
+            <div class="quality-body">
+                <div class="cards" data-grid="aftereffects"></div>
             </div>
-            <div class="cards" data-grid="aftereffects"></div>
         </section>
 
         <!-- Packs -->
         <section class="quality" data-category="packs">
-            <div class="quality-header reveal">
+            <button type="button" class="quality-header" aria-expanded="false">
                 <div class="quality-title-group">
                     <span class="cat-icon-box gold"><i class="fas fa-box-open" aria-hidden="true"></i></span>
                     <h2>Full Packs</h2>
+                    <span class="cat-count-badge" data-count="packs">0</span>
                 </div>
-                <span class="cat-sub-pill">All-in-One Bundles</span>
+                <div class="quality-header-right">
+                    <span class="cat-sub-pill">All-in-One Bundles</span>
+                    <span class="quality-chevron"><i class="fas fa-chevron-down" aria-hidden="true"></i></span>
+                </div>
+            </button>
+            <div class="quality-body">
+                <div class="cards" data-grid="packs"></div>
             </div>
-            <div class="cards" data-grid="packs"></div>
         </section>
     </section>
 
@@ -866,10 +902,10 @@
     </button>
 
     <!-- Data + Auth + Storefront JavaScript -->
-    <script src="auth-config.js?v=14"></script>
-    <script src="auth.js?v=13"></script>
-    <script src="products-data.js?v=13"></script>
-    <script src="products.js?v=13"></script>
-    <script src="store.js?v=13"></script>
+    <script src="auth-config.js?v=15"></script>
+    <script src="auth.js?v=15"></script>
+    <script src="products-data.js?v=15"></script>
+    <script src="products.js?v=15"></script>
+    <script src="store.js?v=15"></script>
 </body>
 </html>
