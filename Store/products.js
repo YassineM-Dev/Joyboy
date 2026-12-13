@@ -9,12 +9,12 @@ window.JBStore = (function () {
     var DEFAULT_BUY_URL = 'https://discord.gg/jHq6Ye6Qhj';
 
     var CATEGORIES = [
+        { id: 'website', name: 'Website Creation', short: 'Portfolio & Store Sites', icon: 'fas fa-code', accent: 'emerald' },
+        { id: 'discord', name: 'Discord', short: 'Server Setup, Nitro & Boosts', icon: 'fab fa-discord', accent: 'blurple' },
+        { id: 'ai', name: 'AI Plans', short: 'Gemini, GPT & Claude', icon: 'fas fa-robot', accent: 'cyan' },
         { id: 'premiere', name: 'Premiere Pro', short: 'Quality Presets', icon: 'fas fa-film', accent: 'red' },
         { id: 'aftereffects', name: 'After Effects', short: 'CC, Shakes & FX', icon: 'fas fa-wand-magic-sparkles', accent: 'orange' },
-        { id: 'packs', name: 'Full Packs', short: 'All-in-One Bundles', icon: 'fas fa-box-open', accent: 'gold' },
-        { id: 'ai', name: 'AI Plans', short: 'Gemini, GPT & Claude', icon: 'fas fa-robot', accent: 'cyan' },
-        { id: 'website', name: 'Website Creation', short: 'Portfolio & Store Sites', icon: 'fas fa-code', accent: 'emerald' },
-        { id: 'discord', name: 'Discord', short: 'Server Setup, Nitro & Boosts', icon: 'fab fa-discord', accent: 'blurple' }
+        { id: 'packs', name: 'Full Packs', short: 'All-in-One Bundles', icon: 'fas fa-box-open', accent: 'gold' }
     ];
 
     var CATEGORY_INCLUDES = {

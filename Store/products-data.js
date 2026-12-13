@@ -4,6 +4,143 @@
    ══════════════════════════════════════════════════════════════════ */
 window.JB_PRODUCTS = [
   {
+    "id": "web-portfolio",
+    "category": "website",
+    "title": "Portfolio Website",
+    "desc": "Custom personal portfolio & links website, mobile responsive & deployed online.",
+    "price": "5$ | 15 DT",
+    "icon": "fas fa-id-card",
+    "amount": "5$",
+    "caption": "Portfolio"
+  },
+  {
+    "id": "web-portfolio-pro",
+    "category": "website",
+    "title": "Professional Portfolio",
+    "desc": "Premium animated portfolio website with custom branding, effects, stats & responsive UI.",
+    "price": "10$ | 30 DT",
+    "badge": "POPULAR",
+    "featured": true,
+    "icon": "fas fa-laptop-code",
+    "amount": "10$",
+    "caption": "Pro Portfolio"
+  },
+  {
+    "id": "web-store",
+    "category": "website",
+    "title": "Store Website",
+    "desc": "Complete custom online store website with categories, cart, checkout & responsive design. (+Staff App available for +10$).",
+    "price": "20$ | 60 DT",
+    "badge": "BEST",
+    "badgeStyle": "hot",
+    "featured": true,
+    "icon": "fas fa-store",
+    "amount": "20$",
+    "caption": "Store Website"
+  },
+  {
+    "id": "web-store-staff",
+    "category": "website",
+    "title": "Store Website + Staff App",
+    "desc": "Full custom Store Website (20$) + Private Desktop Staff App (+10$) to manage products, prices & orders.",
+    "price": "30$ | 90 DT",
+    "badge": "PRO",
+    "badgeStyle": "hot",
+    "icon": "fas fa-desktop",
+    "amount": "20+10$",
+    "caption": "Store + Staff App"
+  },
+  {
+    "id": "dc-server-full",
+    "category": "discord",
+    "title": "Discord Server Full Setup",
+    "desc": "Complete Discord server build: Custom Channels & Roles (5$) + Full Bots & Tickets Setup (10$).",
+    "price": "15$ | 45 DT",
+    "badge": "BEST VALUE",
+    "badgeStyle": "hot",
+    "featured": true,
+    "icon": "fab fa-discord",
+    "amount": "FULL",
+    "caption": "Channels 5$ + Bots 10$"
+  },
+  {
+    "id": "dc-server-channels",
+    "category": "discord",
+    "title": "Discord Channels Setup",
+    "desc": "Custom server design with organized categories, channels, roles, permissions & layout.",
+    "price": "5$ | 15 DT",
+    "icon": "fas fa-hashtag",
+    "amount": "5$",
+    "caption": "Channels Setup"
+  },
+  {
+    "id": "dc-server-bots",
+    "category": "discord",
+    "title": "Discord Bots Setup",
+    "desc": "Complete bots setup: tickets, moderation, welcome, logs, auto-roles & anti-raid protection.",
+    "price": "10$ | 30 DT",
+    "icon": "fas fa-robot",
+    "amount": "10$",
+    "caption": "Bots Setup"
+  },
+  {
+    "id": "dc-nitro",
+    "category": "discord",
+    "title": "Discord Nitro",
+    "desc": "Full Nitro subscription activated on your own account (Official price +10%).",
+    "price": "11$ | 33 DT",
+    "badge": "POPULAR",
+    "featured": true,
+    "icon": "fab fa-discord",
+    "caption": "Nitro",
+    "amount": ""
+  },
+  {
+    "id": "dc-boost",
+    "category": "discord",
+    "title": "Server Boost 14",
+    "desc": "14 server boosts — pushes your server straight to level 3 (Official price +10%).",
+    "price": "11$ | 33 DT",
+    "icon": "fab fa-discord",
+    "caption": "Boost x14"
+  },
+  {
+    "id": "ai-google-one",
+    "category": "ai",
+    "title": "Google One (Gemini)",
+    "desc": "Google One AI Premium (2TB + Gemini Advanced) — Official price +10%.",
+    "price": "22$ | 66 DT",
+    "badge": "POPULAR",
+    "featured": true,
+    "icon": "fab fa-google",
+    "amount": "GEMINI",
+    "caption": "Google One Pack"
+  },
+  {
+    "id": "ai-chatgpt",
+    "category": "ai",
+    "title": "ChatGPT",
+    "desc": "ChatGPT Plus subscription with full access to advanced OpenAI models — Official price +10%.",
+    "price": "22$ | 66 DT",
+    "badge": "HOT",
+    "badgeStyle": "hot",
+    "icon": "fas fa-robot",
+    "amount": "GPT",
+    "caption": "ChatGPT Plus"
+  },
+  {
+    "id": "ai-claude",
+    "category": "ai",
+    "title": "Claude",
+    "desc": "Claude Pro subscription for advanced AI reasoning, writing and coding — Official price +10%.",
+    "price": "22$ | 66 DT",
+    "badge": "NEW",
+    "badgeStyle": "hot",
+    "icon": "fas fa-brain",
+    "amount": "CLAUDE",
+    "caption": "Claude Pro"
+  },
+  {
     "id": "v1",
     "category": "premiere",
     "title": "V1",
@@ -220,143 +357,6 @@ window.JB_PRODUCTS = [
     "badgeStyle": "hot",
     "featured": true,
     "image": "Quality/Full Pack.webp"
-  },
-  {
-    "id": "ai-google-one",
-    "category": "ai",
-    "title": "Google One (Gemini)",
-    "desc": "Google One AI Premium (2TB + Gemini Advanced) — Official price +10%.",
-    "price": "22$ | 66 DT",
-    "badge": "POPULAR",
-    "featured": true,
-    "icon": "fab fa-google",
-    "amount": "GEMINI",
-    "caption": "Google One Pack"
-  },
-  {
-    "id": "ai-chatgpt",
-    "category": "ai",
-    "title": "ChatGPT",
-    "desc": "ChatGPT Plus subscription with full access to advanced OpenAI models — Official price +10%.",
-    "price": "22$ | 66 DT",
-    "badge": "HOT",
-    "badgeStyle": "hot",
-    "icon": "fas fa-robot",
-    "amount": "GPT",
-    "caption": "ChatGPT Plus"
-  },
-  {
-    "id": "ai-claude",
-    "category": "ai",
-    "title": "Claude",
-    "desc": "Claude Pro subscription for advanced AI reasoning, writing and coding — Official price +10%.",
-    "price": "22$ | 66 DT",
-    "badge": "NEW",
-    "badgeStyle": "hot",
-    "icon": "fas fa-brain",
-    "amount": "CLAUDE",
-    "caption": "Claude Pro"
-  },
-  {
-    "id": "web-portfolio",
-    "category": "website",
-    "title": "Portfolio Website",
-    "desc": "Custom personal portfolio & links website, mobile responsive & deployed online.",
-    "price": "5$ | 15 DT",
-    "icon": "fas fa-id-card",
-    "amount": "5$",
-    "caption": "Portfolio"
-  },
-  {
-    "id": "web-portfolio-pro",
-    "category": "website",
-    "title": "Professional Portfolio",
-    "desc": "Premium animated portfolio website with custom branding, effects, stats & responsive UI.",
-    "price": "10$ | 30 DT",
-    "badge": "POPULAR",
-    "featured": true,
-    "icon": "fas fa-laptop-code",
-    "amount": "10$",
-    "caption": "Pro Portfolio"
-  },
-  {
-    "id": "web-store",
-    "category": "website",
-    "title": "Store Website",
-    "desc": "Complete custom online store website with categories, cart, checkout & responsive design. (+Staff App available for +10$).",
-    "price": "20$ | 60 DT",
-    "badge": "BEST",
-    "badgeStyle": "hot",
-    "featured": true,
-    "icon": "fas fa-store",
-    "amount": "20$",
-    "caption": "Store Website"
-  },
-  {
-    "id": "web-store-staff",
-    "category": "website",
-    "title": "Store Website + Staff App",
-    "desc": "Full custom Store Website (20$) + Private Desktop Staff App (+10$) to manage products, prices & orders.",
-    "price": "30$ | 90 DT",
-    "badge": "PRO",
-    "badgeStyle": "hot",
-    "icon": "fas fa-desktop",
-    "amount": "20+10$",
-    "caption": "Store + Staff App"
-  },
-  {
-    "id": "dc-server-full",
-    "category": "discord",
-    "title": "Discord Server Full Setup",
-    "desc": "Complete Discord server build: Custom Channels & Roles (5$) + Full Bots & Tickets Setup (10$).",
-    "price": "15$ | 45 DT",
-    "badge": "BEST VALUE",
-    "badgeStyle": "hot",
-    "featured": true,
-    "icon": "fab fa-discord",
-    "amount": "FULL",
-    "caption": "Channels 5$ + Bots 10$"
-  },
-  {
-    "id": "dc-server-channels",
-    "category": "discord",
-    "title": "Discord Channels Setup",
-    "desc": "Custom server design with organized categories, channels, roles, permissions & layout.",
-    "price": "5$ | 15 DT",
-    "icon": "fas fa-hashtag",
-    "amount": "5$",
-    "caption": "Channels Setup"
-  },
-  {
-    "id": "dc-server-bots",
-    "category": "discord",
-    "title": "Discord Bots Setup",
-    "desc": "Complete bots setup: tickets, moderation, welcome, logs, auto-roles & anti-raid protection.",
-    "price": "10$ | 30 DT",
-    "icon": "fas fa-robot",
-    "amount": "10$",
-    "caption": "Bots Setup"
-  },
-  {
-    "id": "dc-nitro",
-    "category": "discord",
-    "title": "Discord Nitro",
-    "desc": "Full Nitro subscription activated on your own account (Official price +10%).",
-    "price": "11$ | 33 DT",
-    "badge": "POPULAR",
-    "featured": true,
-    "icon": "fab fa-discord",
-    "caption": "Nitro",
-    "amount": ""
-  },
-  {
-    "id": "dc-boost",
-    "category": "discord",
-    "title": "Server Boost 14",
-    "desc": "14 server boosts — pushes your server straight to level 3 (Official price +10%).",
-    "price": "11$ | 33 DT",
-    "icon": "fab fa-discord",
-    "caption": "Boost x14"
   }
 ];
 

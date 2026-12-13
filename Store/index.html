@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 
-    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="style.css?v=12">
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
@@ -121,12 +121,12 @@
 
                 <div class="mobile-drawer-label">CATEGORIES</div>
                 <div class="mobile-cat-grid">
+                    <button type="button" class="mobile-cat-chip" data-mobile-cat="website"><i class="fas fa-code"></i><span>Websites</span></button>
+                    <button type="button" class="mobile-cat-chip" data-mobile-cat="discord"><i class="fab fa-discord"></i><span>Discord</span></button>
+                    <button type="button" class="mobile-cat-chip" data-mobile-cat="ai"><i class="fas fa-robot"></i><span>AI Plans</span></button>
                     <button type="button" class="mobile-cat-chip" data-mobile-cat="premiere"><i class="fas fa-film"></i><span>Premiere</span></button>
                     <button type="button" class="mobile-cat-chip" data-mobile-cat="aftereffects"><i class="fas fa-wand-magic-sparkles"></i><span>After FX</span></button>
                     <button type="button" class="mobile-cat-chip" data-mobile-cat="packs"><i class="fas fa-box-open"></i><span>Packs</span></button>
-                    <button type="button" class="mobile-cat-chip" data-mobile-cat="ai"><i class="fas fa-robot"></i><span>AI Plans</span></button>
-                    <button type="button" class="mobile-cat-chip" data-mobile-cat="website"><i class="fas fa-code"></i><span>Websites</span></button>
-                    <button type="button" class="mobile-cat-chip" data-mobile-cat="discord"><i class="fab fa-discord"></i><span>Discord</span></button>
                 </div>
 
                 <div class="mobile-drawer-label">MENU</div>
@@ -170,7 +170,7 @@
                 <span>ONLINE &bull; 5–15 MIN DELIVERY</span>
             </div>
             <h1 class="reveal">JOYBOY <span class="hero-accent">STORE</span></h1>
-            <p class="reveal">Editing Packs &bull; AI Plans &bull; Website Creation &bull; Discord</p>
+            <p class="reveal">Website Creation &bull; Discord &bull; AI Plans &bull; Editing Packs</p>
             <div class="hero-actions reveal">
                 <a href="#quality-methods" class="main-btn">
                     <i class="fas fa-bag-shopping" aria-hidden="true"></i>
@@ -200,6 +200,21 @@
                     <span>All</span>
                     <span class="filter-count" data-count="all"></span>
                 </button>
+                <button type="button" class="filter-btn" data-filter="website">
+                    <i class="fas fa-code" aria-hidden="true"></i>
+                    <span>Websites</span>
+                    <span class="filter-count" data-count="website"></span>
+                </button>
+                <button type="button" class="filter-btn" data-filter="discord">
+                    <i class="fab fa-discord" aria-hidden="true"></i>
+                    <span>Discord</span>
+                    <span class="filter-count" data-count="discord"></span>
+                </button>
+                <button type="button" class="filter-btn" data-filter="ai">
+                    <i class="fas fa-robot" aria-hidden="true"></i>
+                    <span>AI</span>
+                    <span class="filter-count" data-count="ai"></span>
+                </button>
                 <button type="button" class="filter-btn" data-filter="premiere">
                     <i class="fas fa-film" aria-hidden="true"></i>
                     <span>Premiere Pro</span>
@@ -214,21 +229,6 @@
                     <i class="fas fa-box-open" aria-hidden="true"></i>
                     <span>Packs</span>
                     <span class="filter-count" data-count="packs"></span>
-                </button>
-                <button type="button" class="filter-btn" data-filter="ai">
-                    <i class="fas fa-robot" aria-hidden="true"></i>
-                    <span>AI</span>
-                    <span class="filter-count" data-count="ai"></span>
-                </button>
-                <button type="button" class="filter-btn" data-filter="website">
-                    <i class="fas fa-code" aria-hidden="true"></i>
-                    <span>Websites</span>
-                    <span class="filter-count" data-count="website"></span>
-                </button>
-                <button type="button" class="filter-btn" data-filter="discord">
-                    <i class="fab fa-discord" aria-hidden="true"></i>
-                    <span>Discord</span>
-                    <span class="filter-count" data-count="discord"></span>
                 </button>
                 <button type="button" class="filter-btn filter-fav-btn" data-filter="favorites">
                     <i class="fas fa-heart" aria-hidden="true"></i>
@@ -276,6 +276,42 @@
             </button>
         </div>
 
+        <!-- Website Creation -->
+        <section class="quality" id="websites" data-category="website">
+            <div class="quality-header reveal">
+                <div class="quality-title-group">
+                    <span class="cat-icon-box emerald"><i class="fas fa-code" aria-hidden="true"></i></span>
+                    <h2>Website Creation</h2>
+                </div>
+                <span class="cat-sub-pill">Portfolio &bull; Store Sites</span>
+            </div>
+            <div class="cards" data-grid="website"></div>
+        </section>
+
+        <!-- Discord -->
+        <section class="quality" id="discord" data-category="discord">
+            <div class="quality-header reveal">
+                <div class="quality-title-group">
+                    <span class="cat-icon-box blurple"><i class="fab fa-discord" aria-hidden="true"></i></span>
+                    <h2>Discord</h2>
+                </div>
+                <span class="cat-sub-pill">Server Setup &bull; Nitro &bull; Boosts</span>
+            </div>
+            <div class="cards" data-grid="discord"></div>
+        </section>
+
+        <!-- AI -->
+        <section class="quality" id="ai" data-category="ai">
+            <div class="quality-header reveal">
+                <div class="quality-title-group">
+                    <span class="cat-icon-box cyan"><i class="fas fa-robot" aria-hidden="true"></i></span>
+                    <h2>AI Plans</h2>
+                </div>
+                <span class="cat-sub-pill">Official &bull; Your Account</span>
+            </div>
+            <div class="cards" data-grid="ai"></div>
+        </section>
+
         <!-- Premiere Pro -->
         <section class="quality" data-category="premiere">
             <div class="quality-header reveal">
@@ -310,42 +346,6 @@
                 <span class="cat-sub-pill">All-in-One Bundles</span>
             </div>
             <div class="cards" data-grid="packs"></div>
-        </section>
-
-        <!-- AI -->
-        <section class="quality" id="ai" data-category="ai">
-            <div class="quality-header reveal">
-                <div class="quality-title-group">
-                    <span class="cat-icon-box cyan"><i class="fas fa-robot" aria-hidden="true"></i></span>
-                    <h2>AI Plans</h2>
-                </div>
-                <span class="cat-sub-pill">Official &bull; Your Account</span>
-            </div>
-            <div class="cards" data-grid="ai"></div>
-        </section>
-
-        <!-- Website Creation -->
-        <section class="quality" id="websites" data-category="website">
-            <div class="quality-header reveal">
-                <div class="quality-title-group">
-                    <span class="cat-icon-box emerald"><i class="fas fa-code" aria-hidden="true"></i></span>
-                    <h2>Website Creation</h2>
-                </div>
-                <span class="cat-sub-pill">Portfolio &bull; Store Sites</span>
-            </div>
-            <div class="cards" data-grid="website"></div>
-        </section>
-
-        <!-- Discord -->
-        <section class="quality" id="discord" data-category="discord">
-            <div class="quality-header reveal">
-                <div class="quality-title-group">
-                    <span class="cat-icon-box blurple"><i class="fab fa-discord" aria-hidden="true"></i></span>
-                    <h2>Discord</h2>
-                </div>
-                <span class="cat-sub-pill">Server Setup &bull; Nitro &bull; Boosts</span>
-            </div>
-            <div class="cards" data-grid="discord"></div>
         </section>
     </section>
 
@@ -855,12 +855,12 @@
                 <div class="footer-col">
                     <h5>Categories</h5>
                     <div class="footer-link-grid">
+                        <a href="#quality-methods" data-footer-cat="website">Websites</a>
+                        <a href="#quality-methods" data-footer-cat="discord">Discord</a>
+                        <a href="#quality-methods" data-footer-cat="ai">AI Plans</a>
                         <a href="#quality-methods" data-footer-cat="premiere">Premiere Pro</a>
                         <a href="#quality-methods" data-footer-cat="aftereffects">After Effects</a>
                         <a href="#quality-methods" data-footer-cat="packs">Full Packs</a>
-                        <a href="#quality-methods" data-footer-cat="ai">AI Plans</a>
-                        <a href="#quality-methods" data-footer-cat="website">Websites</a>
-                        <a href="#quality-methods" data-footer-cat="discord">Discord</a>
                     </div>
                 </div>
 
@@ -893,10 +893,10 @@
     </button>
 
     <!-- Data + Auth + Storefront JavaScript -->
-    <script src="auth-config.js?v=11"></script>
-    <script src="auth.js?v=11"></script>
-    <script src="products-data.js?v=11"></script>
-    <script src="products.js?v=11"></script>
-    <script src="store.js?v=11"></script>
+    <script src="auth-config.js?v=12"></script>
+    <script src="auth.js?v=12"></script>
+    <script src="products-data.js?v=12"></script>
+    <script src="products.js?v=12"></script>
+    <script src="store.js?v=12"></script>
 </body>
 </html>
