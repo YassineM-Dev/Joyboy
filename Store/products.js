@@ -1,7 +1,7 @@
 /* ══════════════════════════════════════════════════════════════════
-   JOYBOY STORE — PRODUCT, DISCOUNT & PAYMENT RENDERER
-   Reads published store data from products-data.js and mounts cards
-   and payment methods into Store/index.html.
+   JOYBOY STORE — PRODUCT, CATEGORY, COUPON, REVIEW & PAYMENT ENGINE
+   Reads published store data from products-data.js and mounts all
+   dynamic sections into Store/index.html.
    ══════════════════════════════════════════════════════════════════ */
 window.JBStore = (function () {
     'use strict';
@@ -9,13 +9,46 @@ window.JBStore = (function () {
     var DEFAULT_BUY_URL = 'https://discord.gg/jHq6Ye6Qhj';
 
     var CATEGORIES = [
-        { id: 'premiere', name: 'Premiere Pro', icon: 'fas fa-film' },
-        { id: 'aftereffects', name: 'After Effects', icon: 'fas fa-wand-magic-sparkles' },
-        { id: 'packs', name: 'Packs', icon: 'fas fa-box-open' },
-        { id: 'ai', name: 'AI', icon: 'fas fa-robot' },
-        { id: 'diamond', name: 'Free Fire Diamonds', icon: 'fas fa-gem' },
-        { id: 'discord', name: 'Discord', icon: 'fab fa-discord' }
+        { id: 'premiere', name: 'Premiere Pro', short: 'Quality Presets', icon: 'fas fa-film', accent: 'red' },
+        { id: 'aftereffects', name: 'After Effects', short: 'CC, Shakes & FX', icon: 'fas fa-wand-magic-sparkles', accent: 'orange' },
+        { id: 'packs', name: 'Full Packs', short: 'All-in-One Bundles', icon: 'fas fa-box-open', accent: 'gold' },
+        { id: 'ai', name: 'AI Plans', short: 'Gemini, GPT & Claude', icon: 'fas fa-robot', accent: 'cyan' },
+        { id: 'diamond', name: 'Free Fire', short: 'Official Top-Up', icon: 'fas fa-gem', accent: 'emerald' },
+        { id: 'discord', name: 'Discord', short: 'Nitro & Boosts', icon: 'fab fa-discord', accent: 'blurple' }
     ];
+
+    var CATEGORY_INCLUDES = {
+        premiere: [
+            'Instant download link after payment verification',
+            'Step-by-step Premiere Pro setup & render settings',
+            'Buy 2+ quality methods to get V5 Quality FREE'
+        ],
+        aftereffects: [
+            'Instant download link after payment verification',
+            'Ready-to-use After Effects presets & transitions',
+            'Buy 2+ quality methods to get V5 Quality FREE'
+        ],
+        packs: [
+            'Complete bundle download with lifetime access',
+            'Priority support & setup help inside Discord',
+            'Huge savings compared to individual presets'
+        ],
+        ai: [
+            '100% official subscription activated safely',
+            'Fast 5–15 min delivery directly on your account',
+            'Full access to Pro / Premium AI features'
+        ],
+        diamond: [
+            '100% official Free Fire top-up — zero ban risk',
+            'UID only — no password required',
+            'Delivered in 5–15 minutes after receipt check'
+        ],
+        discord: [
+            '100% official Discord Nitro / Level 3 Server Boosts',
+            'Fast activation inside your Discord ticket',
+            'Full duration guarantee & live support'
+        ]
+    };
 
     function getBuyUrl() {
         if (window.JB_AUTH_CONFIG && window.JB_AUTH_CONFIG.discordInviteUrl) {
@@ -27,7 +60,7 @@ window.JBStore = (function () {
     function el(tag, className, text) {
         var node = document.createElement(tag);
         if (className) node.className = className;
-        if (text) node.textContent = text;
+        if (text !== undefined && text !== null && text !== '') node.textContent = String(text);
         return node;
     }
 
@@ -47,6 +80,10 @@ window.JBStore = (function () {
             if (CATEGORIES[i].id === id) return CATEGORIES[i].name;
         }
         return id;
+    }
+
+    function getCategoryIncludes(id) {
+        return CATEGORY_INCLUDES[id] || CATEGORY_INCLUDES.premiere;
     }
 
     /* ── Data Access ─────────────────────────────────────────────── */
@@ -83,6 +120,73 @@ window.JBStore = (function () {
             });
         }
         return out;
+    }
+
+    function loadCoupons() {
+        var raw = window.JB_COUPONS || [];
+        var out = [];
+        for (var i = 0; i < raw.length; i++) {
+            var c = raw[i];
+            if (!c || typeof c !== 'object' || c.active === false) continue;
+            var code = String(c.code || '').trim().toUpperCase();
+            var pct = Math.round(Number(c.percent) || 0);
+            if (!code || pct < 1 || pct > 90) continue;
+            out.push({
+                id: String(c.id || code),
+                code: code,
+                percent: pct,
+                label: String(c.label || ('-' + pct + '% Promo')).trim()
+            });
+        }
+        return out;
+    }
+
+    function validateCoupon(rawCode) {
+        var clean = String(rawCode || '').trim().toUpperCase();
+        if (!clean) return null;
+        var list = loadCoupons();
+        for (var i = 0; i < list.length; i++) {
+            if (list[i].code === clean) return list[i];
+        }
+        return null;
+    }
+
+    function loadReviews() {
+        var published = clone(window.JB_REVIEWS || []);
+        var userAdded = [];
+        try {
+            var raw = window.localStorage.getItem('joyboy_user_reviews_v1');
+            if (raw) {
+                var parsed = JSON.parse(raw);
+                if (Array.isArray(parsed)) userAdded = parsed;
+            }
+        } catch (e) {}
+        return userAdded.concat(published);
+    }
+
+    function addUserReview(rev) {
+        var list = [];
+        try {
+            var raw = window.localStorage.getItem('joyboy_user_reviews_v1');
+            if (raw) {
+                var parsed = JSON.parse(raw);
+                if (Array.isArray(parsed)) list = parsed;
+            }
+        } catch (e) {}
+        var entry = {
+            id: 'urev-' + Date.now().toString(36),
+            author: String(rev.author || 'Customer').slice(0, 50),
+            product: String(rev.product || 'JOYBOY Store').slice(0, 60),
+            payment: String(rev.payment || 'Verified').slice(0, 30),
+            rating: Math.min(5, Math.max(1, Math.round(Number(rev.rating) || 5))),
+            text: String(rev.text || '').trim().slice(0, 260)
+        };
+        list.unshift(entry);
+        if (list.length > 20) list = list.slice(0, 20);
+        try {
+            window.localStorage.setItem('joyboy_user_reviews_v1', JSON.stringify(list));
+        } catch (e) {}
+        return entry;
     }
 
     /* ── Pricing & Discounts ─────────────────────────────────────── */
@@ -145,6 +249,12 @@ window.JBStore = (function () {
             desc: p.desc || '',
             image: p.image || '',
             icon: p.icon || 'fas fa-box-open',
+            amount: p.amount || '',
+            caption: p.caption || '',
+            badge: p.badge || '',
+            badgeStyle: p.badgeStyle || '',
+            featured: !!p.featured,
+            outOfStock: !!p.outOfStock,
             rawPrice: rawPrice,
             price: gift ? 'Gift' : finalPrice,
             discount: discount,
@@ -152,6 +262,140 @@ window.JBStore = (function () {
             usd: parts.usd,
             dt: parts.dt
         };
+    }
+
+    function getRelatedProducts(productId, limit) {
+        var current = findById(productId);
+        if (!current) return [];
+        var list = load();
+        var out = [];
+        for (var i = 0; i < list.length; i++) {
+            var item = list[i];
+            if (item.hidden || item.id === productId || item.category !== current.category) continue;
+            out.push(item);
+            if (out.length >= (limit || 3)) break;
+        }
+        return out;
+    }
+
+    /* ── Category Hub & Trending ─────────────────────────────────── */
+
+    function mountCategoryHub(root, list, discounts) {
+        var hub = (root || document).querySelector('[data-category-hub]');
+        if (!hub) return;
+        hub.innerHTML = '';
+
+        for (var c = 0; c < CATEGORIES.length; c++) {
+            (function (cat) {
+                var count = 0;
+                var minUsd = Infinity;
+                var minDt = Infinity;
+                for (var i = 0; i < list.length; i++) {
+                    var p = list[i];
+                    if (p.hidden || p.category !== cat.id) continue;
+                    count++;
+                    var eff = getEffectiveProduct(p, discounts);
+                    if (!eff.isGift && eff.usd > 0 && eff.usd < minUsd) minUsd = eff.usd;
+                    if (!eff.isGift && eff.dt > 0 && eff.dt < minDt) minDt = eff.dt;
+                }
+
+                var tile = document.createElement('button');
+                tile.type = 'button';
+                tile.className = 'cat-hub-card reveal ' + cat.accent;
+                tile.setAttribute('data-hub-cat', cat.id);
+
+                var top = el('div', 'cat-hub-top');
+                var iconWrap = el('div', 'cat-hub-icon');
+                var ic = el('i', cat.icon);
+                ic.setAttribute('aria-hidden', 'true');
+                iconWrap.appendChild(ic);
+                top.appendChild(iconWrap);
+                top.appendChild(el('span', 'cat-hub-count', count + ' items'));
+                tile.appendChild(top);
+
+                tile.appendChild(el('h3', '', cat.name));
+                tile.appendChild(el('p', '', cat.short));
+
+                var foot = el('div', 'cat-hub-foot');
+                var fromText = isFinite(minDt)
+                    ? ('From ' + minUsd + '$ | ' + minDt + ' DT')
+                    : 'Explore';
+                foot.appendChild(el('span', 'cat-hub-price', fromText));
+                var arrow = el('i', 'fas fa-arrow-right');
+                arrow.setAttribute('aria-hidden', 'true');
+                foot.appendChild(arrow);
+                tile.appendChild(foot);
+
+                tile.addEventListener('click', function () {
+                    if (typeof window.JBSelectCategory === 'function') {
+                        window.JBSelectCategory(cat.id);
+                    }
+                });
+                hub.appendChild(tile);
+            })(CATEGORIES[c]);
+        }
+    }
+
+    function mountTrending(root, list, discounts) {
+        var grid = (root || document).querySelector('[data-trending-grid]');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        var featured = [];
+        for (var i = 0; i < list.length; i++) {
+            if (!list[i].hidden && list[i].featured) featured.push(list[i]);
+        }
+        if (featured.length < 4) {
+            for (var j = 0; j < list.length && featured.length < 6; j++) {
+                if (!list[j].hidden && list[j].badge && featured.indexOf(list[j]) === -1) {
+                    featured.push(list[j]);
+                }
+            }
+        }
+        var shown = featured.slice(0, 6);
+        for (var k = 0; k < shown.length; k++) {
+            grid.appendChild(buildCard(shown[k], discounts, true));
+        }
+    }
+
+    function mountReviews(root) {
+        var grid = (root || document).querySelector('[data-reviews-grid]');
+        if (!grid) return;
+        grid.innerHTML = '';
+        var reviews = loadReviews();
+
+        for (var i = 0; i < reviews.length; i++) {
+            var r = reviews[i];
+            var card = el('div', 'review-card reveal active');
+
+            var head = el('div', 'review-head');
+            var av = el('div', 'review-avatar', (r.author || 'J').charAt(0).toUpperCase());
+            head.appendChild(av);
+
+            var meta = el('div', 'review-meta');
+            var nameRow = el('div', 'review-author-row');
+            nameRow.appendChild(el('strong', '', r.author || 'Customer'));
+            var ver = el('span', 'review-verified');
+            ver.innerHTML = '<i class="fas fa-circle-check" aria-hidden="true"></i> Verified';
+            nameRow.appendChild(ver);
+            meta.appendChild(nameRow);
+            meta.appendChild(el('span', 'review-product', (r.product || 'Order') + (r.payment ? ' • ' + r.payment : '')));
+            head.appendChild(meta);
+
+            var stars = el('div', 'review-stars');
+            var count = Math.min(5, Math.max(1, Number(r.rating) || 5));
+            stars.setAttribute('aria-label', count + ' out of 5 stars');
+            var starHtml = '';
+            for (var s = 0; s < 5; s++) {
+                starHtml += '<i class="' + (s < count ? 'fas' : 'far') + ' fa-star" aria-hidden="true"></i>';
+            }
+            stars.innerHTML = starHtml;
+            head.appendChild(stars);
+
+            card.appendChild(head);
+            card.appendChild(el('p', 'review-text', r.text || ''));
+            grid.appendChild(card);
+        }
     }
 
     /* ── Payment Cards ───────────────────────────────────────────── */
@@ -181,19 +425,20 @@ window.JBStore = (function () {
             copyIcon.setAttribute('aria-hidden', 'true');
             copyBtn.appendChild(copyIcon);
             copyBtn.addEventListener('click', function () {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(m.detail).then(function () {
-                        copyIcon.className = 'fas fa-check';
-                        copyBtn.classList.add('copied');
-                        if (typeof window.JBToast === 'function') {
-                            window.JBToast('Copied ' + m.title + ' details!');
-                        }
-                        setTimeout(function () {
-                            copyIcon.className = 'fas fa-copy';
-                            copyBtn.classList.remove('copied');
-                        }, 1600);
-                    }).catch(function () {});
+                if (typeof window.JBCopyText === 'function') {
+                    window.JBCopyText(m.detail);
+                } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(m.detail).catch(function () {});
                 }
+                copyIcon.className = 'fas fa-check';
+                copyBtn.classList.add('copied');
+                if (typeof window.JBToast === 'function') {
+                    window.JBToast('Copied ' + m.title + ' details!');
+                }
+                setTimeout(function () {
+                    copyIcon.className = 'fas fa-copy';
+                    copyBtn.classList.remove('copied');
+                }, 1600);
             });
             detailBox.appendChild(copyBtn);
             card.appendChild(detailBox);
@@ -238,6 +483,7 @@ window.JBStore = (function () {
 
     function buildPreview(p) {
         var preview = el('div', 'preview');
+        preview.setAttribute('data-open-detail', p.id);
 
         if (p.image) {
             var img = document.createElement('img');
@@ -265,7 +511,7 @@ window.JBStore = (function () {
             preview.appendChild(img);
 
             var overlay = el('div', 'preview-overlay');
-            overlay.innerHTML = '<i class="fas fa-eye" aria-hidden="true"></i>';
+            overlay.innerHTML = '<span class="preview-pill"><i class="fas fa-eye" aria-hidden="true"></i> Quick View</span>';
             preview.appendChild(overlay);
             return preview;
         }
@@ -276,6 +522,9 @@ window.JBStore = (function () {
         preview.appendChild(icon);
         if (p.amount) preview.appendChild(el('div', 'art-tile-figure', p.amount));
         if (p.caption) preview.appendChild(el('div', 'art-tile-caption', p.caption));
+        var tileOverlay = el('div', 'preview-overlay');
+        tileOverlay.innerHTML = '<span class="preview-pill"><i class="fas fa-eye" aria-hidden="true"></i> Details</span>';
+        preview.appendChild(tileOverlay);
         return preview;
     }
 
@@ -290,8 +539,8 @@ window.JBStore = (function () {
         }
     }
 
-    function buildCard(p, discountsList) {
-        var card = el('div', 'card reveal');
+    function buildCard(p, discountsList, isTrendingCard) {
+        var card = el('div', 'card reveal' + (p.outOfStock ? ' is-oos' : '') + (isTrendingCard ? ' trending-card' : ''));
         var eff = getEffectiveProduct(p, discountsList);
         var wishlist = window.JBAuth ? window.JBAuth.getWishlist() : [];
         var isFav = wishlist.indexOf(p.id) !== -1;
@@ -306,7 +555,9 @@ window.JBStore = (function () {
             card.appendChild(el('div', 'card-discount-badge', discText));
         }
 
-        if (p.badge) {
+        if (p.outOfStock) {
+            card.appendChild(el('div', 'card-badge oos', 'OUT OF STOCK'));
+        } else if (p.badge) {
             card.appendChild(el('div', 'card-badge' + (p.badgeStyle ? ' ' + p.badgeStyle : ''), p.badge));
         }
 
@@ -324,10 +575,34 @@ window.JBStore = (function () {
         });
         card.appendChild(favBtn);
 
-        card.appendChild(buildPreview(p));
+        var previewEl = buildPreview(p);
+        previewEl.addEventListener('click', function () {
+            if (typeof window.JBOpenProductModal === 'function') {
+                window.JBOpenProductModal(p.id);
+            }
+        });
+        card.appendChild(previewEl);
 
         var body = el('div', 'card-body');
-        body.appendChild(el('h3', '', p.title));
+
+        var metaRow = el('div', 'card-meta-row');
+        var stockSpan = el('span', 'card-stock ' + (p.outOfStock ? 'oos' : 'in'));
+        stockSpan.innerHTML = '<span class="stock-dot"></span> ' + (p.outOfStock ? 'Out of stock' : 'In stock');
+        metaRow.appendChild(stockSpan);
+
+        var speedSpan = el('span', 'card-delivery');
+        speedSpan.innerHTML = '<i class="fas fa-bolt" aria-hidden="true"></i> 5-15m';
+        metaRow.appendChild(speedSpan);
+        body.appendChild(metaRow);
+
+        var heading = el('h3', 'card-title-link', p.title);
+        heading.addEventListener('click', function () {
+            if (typeof window.JBOpenProductModal === 'function') {
+                window.JBOpenProductModal(p.id);
+            }
+        });
+        body.appendChild(heading);
+
         if (p.desc) body.appendChild(el('p', '', p.desc));
 
         var footer = el('div', 'card-footer');
@@ -357,7 +632,7 @@ window.JBStore = (function () {
 
         var actionsWrap = el('div', 'card-footer-actions');
 
-        if (!eff.isGift) {
+        if (!eff.isGift && !p.outOfStock) {
             var addCartBtn = document.createElement('button');
             addCartBtn.type = 'button';
             addCartBtn.className = 'add-cart-btn';
@@ -373,29 +648,34 @@ window.JBStore = (function () {
             actionsWrap.appendChild(addCartBtn);
         }
 
-        var buy = document.createElement('a');
-        buy.href = getBuyUrl();
-        buy.target = '_blank';
-        buy.rel = 'noopener noreferrer';
-        buy.className = 'buy-btn';
-        buy.appendChild(document.createTextNode(eff.isGift ? 'Claim ' : 'Buy '));
-        var arrow = el('i', 'fas fa-arrow-right');
-        arrow.setAttribute('aria-hidden', 'true');
-        buy.appendChild(arrow);
-        buy.addEventListener('click', function (ev) {
-            if (typeof window.JBOpenOrderModal === 'function') {
-                ev.preventDefault();
-                window.JBOpenOrderModal({
-                    id: p.id,
-                    title: p.title,
-                    category: eff.categoryLabel,
-                    categoryId: p.category,
-                    price: eff.price,
-                    isGift: eff.isGift
-                });
-            }
-        });
-        actionsWrap.appendChild(buy);
+        if (p.outOfStock) {
+            var oosBtn = el('span', 'buy-btn disabled', 'Sold Out');
+            actionsWrap.appendChild(oosBtn);
+        } else {
+            var buy = document.createElement('a');
+            buy.href = getBuyUrl();
+            buy.target = '_blank';
+            buy.rel = 'noopener noreferrer';
+            buy.className = 'buy-btn';
+            buy.appendChild(document.createTextNode(eff.isGift ? 'Claim ' : 'Buy '));
+            var arrow = el('i', 'fas fa-arrow-right');
+            arrow.setAttribute('aria-hidden', 'true');
+            buy.appendChild(arrow);
+            buy.addEventListener('click', function (ev) {
+                if (typeof window.JBOpenOrderModal === 'function') {
+                    ev.preventDefault();
+                    window.JBOpenOrderModal({
+                        id: p.id,
+                        title: p.title,
+                        category: eff.categoryLabel,
+                        categoryId: p.category,
+                        price: eff.price,
+                        isGift: eff.isGift
+                    });
+                }
+            });
+            actionsWrap.appendChild(buy);
+        }
         footer.appendChild(actionsWrap);
 
         body.appendChild(footer);
@@ -408,6 +688,9 @@ window.JBStore = (function () {
         var grids = scope.querySelectorAll('[data-grid]');
         var list = load();
         var discounts = loadDiscounts();
+
+        mountCategoryHub(scope, list, discounts);
+        mountTrending(scope, list, discounts);
 
         var filterBar = scope.querySelector('.filter-bar');
         var existingBanner = scope.querySelector('.store-discount-banner');
@@ -440,7 +723,7 @@ window.JBStore = (function () {
 
             for (var i = 0; i < list.length; i++) {
                 if (list[i].category !== wanted || list[i].hidden) continue;
-                grid.appendChild(buildCard(list[i], discounts));
+                grid.appendChild(buildCard(list[i], discounts, false));
                 count++;
             }
 
@@ -450,6 +733,7 @@ window.JBStore = (function () {
         }
 
         mountPayments(scope);
+        mountReviews(scope);
         return list;
     }
 
@@ -458,15 +742,22 @@ window.JBStore = (function () {
         getBuyUrl: getBuyUrl,
         CATEGORIES: CATEGORIES,
         categoryName: categoryName,
+        getCategoryIncludes: getCategoryIncludes,
         load: load,
         findById: findById,
         loadPayments: loadPayments,
         loadDiscounts: loadDiscounts,
+        loadCoupons: loadCoupons,
+        validateCoupon: validateCoupon,
+        loadReviews: loadReviews,
+        addUserReview: addUserReview,
         getDiscountForCategory: getDiscountForCategory,
         applyDiscountToPrice: applyDiscountToPrice,
         parsePriceParts: parsePriceParts,
         getEffectiveProduct: getEffectiveProduct,
+        getRelatedProducts: getRelatedProducts,
         mount: mount,
-        mountPayments: mountPayments
+        mountPayments: mountPayments,
+        mountReviews: mountReviews
     };
 })();

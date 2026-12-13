@@ -7,29 +7,30 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="robots" content="index, follow">
     <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
-    <title>JOYBOY STORE | Premium Gaming Services</title>
-    <meta name="description" content="JOYBOY Store - Premiere Pro &amp; After Effects quality packs, transitions, AI subscriptions (Gemini, ChatGPT, Claude), Free Fire diamonds and Discord Nitro. Pay with Binance, D17, Orange, Ooredoo, bank transfer or Visa.">
+    <title>JOYBOY STORE | Premium Gaming &amp; Digital Services</title>
+    <meta name="description" content="JOYBOY Store - Premiere Pro &amp; After Effects quality packs, AI plans (Gemini, ChatGPT, Claude), Free Fire diamonds and Discord Nitro. Pay with D17, Binance, Orange, Ooredoo, Bank or Visa.">
 
-    <!-- Open Graph / Social Sharing Metadata -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="JOYBOY STORE | Premium Gaming Services">
-    <meta property="og:description" content="Premium quality packs, editing transitions, AI subscriptions, Free Fire diamonds and Discord Nitro. Pay with Binance, D17, Orange, Ooredoo, bank transfer or Visa.">
+    <meta property="og:title" content="JOYBOY STORE | Premium Gaming &amp; Digital Services">
+    <meta property="og:description" content="Editing packs, AI plans, Free Fire diamonds &amp; Discord Nitro. Fast 5-15 min delivery in Tunisia &amp; worldwide.">
     <meta property="og:image" content="../logo-share.jpg">
 
     <link rel="icon" type="image/png" href="../favicon.png" sizes="192x192">
     <link rel="apple-touch-icon" href="../favicon.png">
 
-    <!-- DNS Prefetch & Preconnect for CDNs -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=10">
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
 
 <body>
+    <!-- SCROLL PROGRESS BAR -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
     <!-- LOADING SCREEN -->
     <div class="loader" id="loader">
         <div class="loader-inner">
@@ -54,14 +55,18 @@
         </a>
         <nav id="nav">
             <a href="#hero">Home</a>
-            <a href="#quality-methods">Services</a>
-            <a href="#ai">AI</a>
-            <a href="#diamonds">Diamonds</a>
+            <a href="#categories">Categories</a>
+            <a href="#trending">Best Sellers</a>
+            <a href="#quality-methods">Store</a>
+            <a href="#reviews">Reviews</a>
             <a href="#payment">Payment</a>
             <a href="#faq">FAQ</a>
-            <a href="#contact">Contact</a>
         </nav>
         <div class="header-actions">
+            <button type="button" class="header-icon-btn" id="quickSearchBtn" aria-label="Search store" title="Search (Press /)">
+                <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+            </button>
+
             <button type="button" class="header-icon-btn" id="cartToggleBtn" aria-label="Open shopping cart" title="Shopping Cart">
                 <i class="fas fa-shopping-bag" aria-hidden="true"></i>
                 <span class="cart-count-badge" id="cartBadge" hidden>0</span>
@@ -85,12 +90,12 @@
     <!-- Mobile Nav -->
     <div class="mobile-nav" id="mobileNav">
         <a href="#hero" class="mobile-nav-link">Home</a>
-        <a href="#quality-methods" class="mobile-nav-link">Services</a>
-        <a href="#ai" class="mobile-nav-link">AI</a>
-        <a href="#diamonds" class="mobile-nav-link">Diamonds</a>
+        <a href="#categories" class="mobile-nav-link">Categories</a>
+        <a href="#trending" class="mobile-nav-link">Best Sellers</a>
+        <a href="#quality-methods" class="mobile-nav-link">Store</a>
+        <a href="#reviews" class="mobile-nav-link">Reviews</a>
         <a href="#payment" class="mobile-nav-link">Payment</a>
         <a href="#faq" class="mobile-nav-link">FAQ</a>
-        <a href="#contact" class="mobile-nav-link">Contact</a>
         <div class="mobile-nav-extras">
             <button type="button" class="secondary-btn mobile-action-btn" id="mobileAuthBtn">
                 <i class="fas fa-user-circle" aria-hidden="true"></i>
@@ -111,35 +116,38 @@
         </div>
 
         <div class="hero-content">
-            <div class="hero-badge reveal">PREMIUM QUALITY</div>
-            <h1 class="reveal">PREMIUM GAMING<br><span class="hero-accent">SERVICES</span></h1>
-            <p class="reveal">Editing packs, AI plans, Free Fire diamonds &amp; Discord Nitro.</p>
+            <div class="hero-status-pill reveal">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>ONLINE NOW &bull; 5–15 MIN DELIVERY</span>
+            </div>
+            <h1 class="reveal">PREMIUM GAMING<br><span class="hero-accent">DIGITAL STORE</span></h1>
+            <p class="reveal">Editing packs, AI plans, Free Fire diamonds &amp; Discord Nitro. Pay easily in DT or USD.</p>
             <div class="hero-actions reveal">
                 <a href="#quality-methods" class="main-btn">
-                    <i class="fas fa-arrow-down"></i>
-                    Browse Services
+                    <i class="fas fa-bag-shopping"></i>
+                    Browse Store
                 </a>
                 <a href="https://discord.gg/jHq6Ye6Qhj" data-discord-link target="_blank" rel="noopener noreferrer" class="secondary-btn">
                     <i class="fab fa-discord"></i>
-                    Join Community
+                    Join Discord
                 </a>
             </div>
             <div class="hero-stats reveal">
                 <div class="hero-stat">
-                    <i class="fas fa-star"></i>
-                    <span id="heroProductCount">30+ Products</span>
+                    <i class="fas fa-box-open"></i>
+                    <span id="heroProductCount">34+ Products</span>
                 </div>
                 <div class="hero-stat">
                     <i class="fas fa-users"></i>
                     <span>1000+ Clients</span>
                 </div>
                 <div class="hero-stat">
-                    <i class="fas fa-bolt"></i>
-                    <span>5-15 Min Delivery</span>
+                    <i class="fas fa-star"></i>
+                    <span>5.0 Verified Rating</span>
                 </div>
                 <div class="hero-stat">
                     <i class="fas fa-shield-halved"></i>
-                    <span>Trusted Seller</span>
+                    <span>100% Official</span>
                 </div>
             </div>
         </div>
@@ -148,11 +156,78 @@
         </div>
     </section>
 
-    <!-- Catalogue. Every grid is populated dynamically from products-data.js. -->
+    <!-- Trust & Guarantees Strip -->
+    <section class="trust-strip-section">
+        <div class="trust-grid">
+            <div class="trust-card reveal">
+                <div class="trust-icon"><i class="fas fa-bolt" aria-hidden="true"></i></div>
+                <div>
+                    <h4>Fast Delivery</h4>
+                    <p>Orders delivered in 5–15 min via Discord.</p>
+                </div>
+            </div>
+            <div class="trust-card reveal">
+                <div class="trust-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></div>
+                <div>
+                    <h4>100% Official &amp; Safe</h4>
+                    <p>Verified top-ups &amp; official account plans.</p>
+                </div>
+            </div>
+            <div class="trust-card reveal">
+                <div class="trust-icon"><i class="fas fa-wallet" aria-hidden="true"></i></div>
+                <div>
+                    <h4>Tunisia &amp; Global Pay</h4>
+                    <p>D17, Binance, Orange, Ooredoo, Bank &amp; Visa.</p>
+                </div>
+            </div>
+            <div class="trust-card reveal">
+                <div class="trust-icon"><i class="fas fa-gift" aria-hidden="true"></i></div>
+                <div>
+                    <h4>Free V5 Bonus Gift</h4>
+                    <p>Buy 2+ quality methods, get V5 free.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Category Hub -->
+    <section id="categories" class="compact-section">
+        <div class="section-header reveal">
+            <div class="section-tag">CATEGORIES</div>
+            <h1 class="section-title">Browse By Category</h1>
+        </div>
+        <div class="cat-hub-grid" data-category-hub></div>
+    </section>
+
+    <!-- Trending / Best Sellers -->
+    <section id="trending" class="compact-section">
+        <div class="section-header reveal">
+            <div class="section-tag">POPULAR NOW</div>
+            <h1 class="section-title">Best Sellers</h1>
+            <p class="section-desc">Most ordered services this week — click any card for full details.</p>
+        </div>
+        <div class="cards trending-cards" data-trending-grid></div>
+    </section>
+
+    <!-- Promo Code Strip -->
+    <section class="promo-strip-section" id="promoStrip" hidden>
+        <div class="promo-strip-card reveal active">
+            <div class="promo-strip-left">
+                <span class="promo-strip-badge"><i class="fas fa-ticket" aria-hidden="true"></i> PROMO CODE</span>
+                <p id="promoStripText">Use code <strong>JOYBOY10</strong> in cart for <strong>10% OFF</strong>!</p>
+            </div>
+            <button type="button" class="main-btn promo-copy-btn" id="promoCopyBtn">
+                <i class="fas fa-copy" aria-hidden="true"></i>
+                <span id="promoCopyCode">JOYBOY10</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Full Catalogue -->
     <section id="quality-methods">
         <div class="section-header reveal">
-            <div class="section-tag">SERVICES</div>
-            <h1 class="section-title">Quality Methods</h1>
+            <div class="section-tag">FULL CATALOGUE</div>
+            <h1 class="section-title">All Services</h1>
             <p class="section-desc">Premiere Pro, After Effects, AI plans, Free Fire diamonds &amp; Discord upgrades.</p>
         </div>
 
@@ -172,7 +247,7 @@
         <div class="store-tools reveal">
             <div class="store-search-wrap">
                 <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
-                <input type="search" id="storeSearch" placeholder="Search presets, AI, diamonds, Nitro..." aria-label="Search products">
+                <input type="search" id="storeSearch" placeholder="Search presets, AI, diamonds, Nitro... (Press /)" aria-label="Search products">
                 <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Clear search" hidden>
                     <i class="fas fa-times" aria-hidden="true"></i>
                 </button>
@@ -238,11 +313,11 @@
         <section class="quality" id="ai" data-category="ai">
             <div class="quality-header reveal">
                 <i class="fas fa-robot"></i>
-                <h2>AI</h2>
+                <h2>AI Plans</h2>
             </div>
             <div class="diamond-note reveal">
                 <i class="fas fa-circle-info"></i>
-                <span>Google One (Gemini), ChatGPT &amp; Claude &bull; Fast activation on your account</span>
+                <span>Google One (Gemini), ChatGPT &amp; Claude &bull; Official activation on your account</span>
             </div>
             <div class="cards" data-grid="ai"></div>
         </section>
@@ -255,7 +330,7 @@
             </div>
             <div class="diamond-note reveal">
                 <i class="fas fa-circle-info"></i>
-                <span>Official top-up &bull; Delivered in 5-15 minutes &bull; Prices in USD ($) &amp; Tunisian Dinar (DT)</span>
+                <span>Official top-up &bull; UID only &bull; Delivered in 5-15 minutes</span>
             </div>
             <div class="cards" data-grid="diamond"></div>
         </section>
@@ -268,10 +343,28 @@
             </div>
             <div class="diamond-note reveal">
                 <i class="fas fa-circle-info"></i>
-                <span>Nitro &amp; server boosts &bull; Activated on your account in a few minutes &bull; Prices in USD ($) &amp; Tunisian Dinar (DT)</span>
+                <span>Nitro &amp; Level 3 Server Boosts &bull; Activated safely in minutes</span>
             </div>
             <div class="cards" data-grid="discord"></div>
         </section>
+    </section>
+
+    <!-- Verified Reviews / Vouches -->
+    <section id="reviews" class="reviews-section">
+        <div class="section-header reveal">
+            <div class="section-tag">CLIENT VOUCHES</div>
+            <h1 class="section-title">Customer Reviews</h1>
+            <p class="section-desc">Rated 5.0 / 5 by gamers and editors across Tunisia &amp; worldwide.</p>
+        </div>
+
+        <div class="reviews-grid" data-reviews-grid></div>
+
+        <div class="reviews-cta reveal">
+            <button type="button" class="secondary-btn" id="openReviewModalBtn">
+                <i class="fas fa-star" aria-hidden="true"></i>
+                Leave a Review
+            </button>
+        </div>
     </section>
 
     <!-- Payment Methods -->
@@ -295,24 +388,24 @@
                 <input id="feeAmount" type="number" min="1" step="0.5" value="20" inputmode="decimal">
                 <div class="fee-calc-out">Buy a card of <strong id="feeResult">25 DT</strong></div>
             </div>
-            <p class="fee-calc-note">Recharge cards are charged <strong>+25%</strong>, so a 20 DT order needs a 25 DT card.</p>
+            <p class="fee-calc-note">Recharge cards include <strong>+25%</strong> fee (20 DT order = 25 DT card).</p>
         </div>
 
         <div class="payment-steps">
             <div class="step reveal">
                 <span class="step-num">01</span>
                 <h4>Pick items</h4>
-                <p>Select a product or add multiple items to your cart.</p>
+                <p>Select a product or bundle items in your cart.</p>
             </div>
             <div class="step reveal">
                 <span class="step-num">02</span>
                 <h4>Pay</h4>
-                <p>Binance, D17, Orange/Ooredoo (+25%), Bank or Visa.</p>
+                <p>D17, Binance, Orange/Ooredoo (+25%), Bank or Visa.</p>
             </div>
             <div class="step reveal">
                 <span class="step-num">03</span>
                 <h4>Receive</h4>
-                <p>Send the receipt in Discord — delivered in 5-15 min.</p>
+                <p>Send receipt in Discord — delivered in 5-15 min.</p>
             </div>
         </div>
 
@@ -348,17 +441,17 @@
                     <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
                 </button>
                 <div class="faq-answer">
-                    <p><strong>Binance</strong>, <strong>D17</strong>, <strong>Orange / Ooredoo</strong> (+25% fee), <strong>Bank Transfer</strong>, and <strong>Visa / Mastercard</strong>.</p>
+                    <p><strong>D17</strong>, <strong>Binance</strong>, <strong>Orange / Ooredoo</strong> (+25% fee), <strong>Bank Transfer</strong>, and <strong>Visa / Mastercard</strong>.</p>
                 </div>
             </div>
 
             <div class="faq-item reveal">
                 <button class="faq-question" type="button" aria-expanded="false">
-                    <span><i class="fas fa-robot"></i> Are AI plans &amp; Nitro official?</span>
+                    <span><i class="fas fa-robot"></i> Are AI plans, Diamonds &amp; Nitro official?</span>
                     <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
                 </button>
                 <div class="faq-answer">
-                    <p>Yes — 100% official subscriptions activated directly on your account (official price +10%).</p>
+                    <p>Yes — 100% official subscriptions &amp; top-ups activated directly on your account (official price +10%).</p>
                 </div>
             </div>
 
@@ -368,11 +461,117 @@
                     <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
                 </button>
                 <div class="faq-answer">
-                    <p>Buy <strong>2+ quality methods</strong> in one order and get <strong>V5</strong> free automatically.</p>
+                    <p>Add <strong>2+ quality methods</strong> to your cart and get <strong>V5</strong> free automatically.</p>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <!-- PRODUCT DETAIL / QUICK VIEW MODAL                              -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <div class="order-modal-backdrop" id="productModal" aria-hidden="true">
+        <div class="order-modal product-detail-modal" role="dialog" aria-modal="true" aria-labelledby="pdTitle">
+            <button type="button" class="order-modal-close" id="productModalClose" aria-label="Close product details">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+
+            <div class="pd-grid">
+                <div class="pd-media" id="pdMedia"></div>
+
+                <div class="pd-info">
+                    <div class="pd-top-badges">
+                        <span class="order-modal-badge" id="pdCategory">CATEGORY</span>
+                        <span class="pd-stock-pill" id="pdStock">In Stock</span>
+                    </div>
+                    <h3 id="pdTitle">Product Name</h3>
+                    <div class="pd-rating-row">
+                        <span class="pd-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                        <span>5.0 &bull; 5–15 min delivery</span>
+                    </div>
+                    <p class="pd-desc" id="pdDesc"></p>
+
+                    <div class="pd-price-box" id="pdPriceBox"></div>
+
+                    <ul class="pd-includes" id="pdIncludes"></ul>
+
+                    <div class="pd-qty-row" id="pdQtyRow">
+                        <span>Quantity</span>
+                        <div class="cart-qty-controls">
+                            <button type="button" class="qty-btn" id="pdQtyDec" aria-label="Decrease">&minus;</button>
+                            <span class="qty-val" id="pdQtyVal">1</span>
+                            <button type="button" class="qty-btn" id="pdQtyInc" aria-label="Increase">+</button>
+                        </div>
+                    </div>
+
+                    <div class="pd-actions">
+                        <button type="button" class="main-btn pd-buy-btn" id="pdBuyNow">
+                            <i class="fas fa-bolt" aria-hidden="true"></i>
+                            <span id="pdBuyText">Buy Now</span>
+                        </button>
+                        <button type="button" class="secondary-btn pd-cart-btn" id="pdAddToCart">
+                            <i class="fas fa-cart-plus" aria-hidden="true"></i>
+                            <span>Add to Cart</span>
+                        </button>
+                    </div>
+
+                    <div class="pd-sub-actions">
+                        <button type="button" class="pd-mini-btn" id="pdFavBtn">
+                            <i class="far fa-heart" aria-hidden="true"></i>
+                            <span id="pdFavText">Save</span>
+                        </button>
+                        <button type="button" class="pd-mini-btn" id="pdShareBtn">
+                            <i class="fas fa-share-nodes" aria-hidden="true"></i>
+                            <span>Copy Link</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pd-related" id="pdRelatedWrap" hidden>
+                <h4>Related Services</h4>
+                <div class="pd-related-grid" id="pdRelatedGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <!-- LEAVE A REVIEW MODAL                                           -->
+    <!-- ══════════════════════════════════════════════════════════════ -->
+    <div class="order-modal-backdrop" id="reviewModal" aria-hidden="true">
+        <div class="order-modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+            <button type="button" class="order-modal-close" id="reviewModalClose" aria-label="Close review form">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+            <div class="order-modal-badge">VERIFIED VOUCH</div>
+            <h3 id="reviewModalTitle">Leave a Review</h3>
+            <form id="reviewForm" novalidate>
+                <label class="order-field-label" for="revAuthor">Your Name / Discord</label>
+                <input type="text" id="revAuthor" class="order-pay-select auth-input" placeholder="@username">
+
+                <label class="order-field-label" for="revProduct">Service Bought</label>
+                <input type="text" id="revProduct" class="order-pay-select auth-input" placeholder="e.g. V3.1 / 1060 Diamonds / Nitro">
+
+                <label class="order-field-label">Rating</label>
+                <div class="star-picker" id="revStarPicker" role="radiogroup" aria-label="Rating">
+                    <button type="button" class="star-pick active" data-star="1"><i class="fas fa-star"></i></button>
+                    <button type="button" class="star-pick active" data-star="2"><i class="fas fa-star"></i></button>
+                    <button type="button" class="star-pick active" data-star="3"><i class="fas fa-star"></i></button>
+                    <button type="button" class="star-pick active" data-star="4"><i class="fas fa-star"></i></button>
+                    <button type="button" class="star-pick active" data-star="5"><i class="fas fa-star"></i></button>
+                </div>
+
+                <label class="order-field-label" for="revText">Your Review</label>
+                <textarea id="revText" class="order-ticket-msg" rows="3" placeholder="Fast delivery, smooth support..."></textarea>
+
+                <p class="auth-form-error" id="revError" role="alert"></p>
+                <button type="submit" class="main-btn order-copy-open-btn">
+                    <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                    <span>Post Review</span>
+                </button>
+            </form>
+        </div>
+    </div>
 
     <!-- ══════════════════════════════════════════════════════════════ -->
     <!-- SIGN IN MODAL (Google & Discord)                               -->
@@ -389,7 +588,6 @@
                 <p class="auth-modal-sub">Connect with Google or Discord.</p>
             </div>
 
-            <!-- Main OAuth Provider Buttons -->
             <div class="auth-providers" id="authProviderStep">
                 <button type="button" class="oauth-btn oauth-google" id="btnLoginGoogle">
                     <span class="oauth-icon" aria-hidden="true">
@@ -419,7 +617,6 @@
                 </div>
             </div>
 
-            <!-- Quick Profile Step (used seamlessly when OAuth Client ID is not yet enabled) -->
             <form class="auth-quick-form" id="authQuickForm" hidden novalidate>
                 <div class="auth-quick-head">
                     <button type="button" class="auth-back-btn" id="authQuickBack">
@@ -473,12 +670,27 @@
                 </div>
             </div>
 
+            <!-- Smart Category Delivery Target (Free Fire UID / AI Email) -->
+            <div id="orderExtraWrap" hidden>
+                <label class="order-field-label" id="orderExtraLabel" for="orderExtraInput">Player UID / Account (optional)</label>
+                <input type="text" id="orderExtraInput" class="order-pay-select auth-input" placeholder="e.g. 1234567890">
+            </div>
+
+            <!-- Promo Code Input -->
+            <div class="coupon-box" id="orderCouponWrap">
+                <div class="coupon-row">
+                    <input type="text" id="orderCouponInput" class="order-pay-select auth-input coupon-input" placeholder="Promo code (e.g. JOYBOY10)">
+                    <button type="button" class="account-save-btn coupon-apply-btn" id="orderCouponApply">Apply</button>
+                </div>
+                <div class="coupon-status" id="orderCouponStatus" hidden></div>
+            </div>
+
             <label class="order-field-label" for="orderPaySelect">Choose your payment method</label>
             <select id="orderPaySelect" class="order-pay-select"></select>
 
             <div class="order-pay-info" id="orderPayInfo"></div>
 
-            <label class="order-field-label" for="orderTicketMsg">Ready-to-paste Discord Ticket Message</label>
+            <label class="order-field-label" for="orderTicketMsg">Ready-to-paste Discord Ticket</label>
             <textarea id="orderTicketMsg" class="order-ticket-msg" rows="4" readonly></textarea>
 
             <div class="order-modal-actions order-modal-btn-row">
@@ -524,9 +736,28 @@
 
                 <!-- Cart Checkout Area -->
                 <div class="cart-checkout-box" id="cartCheckoutBox" hidden>
+                    <!-- Promo Code in Cart -->
+                    <div class="coupon-box">
+                        <div class="coupon-row">
+                            <input type="text" id="cartCouponInput" class="order-pay-select auth-input coupon-input" placeholder="Promo code (e.g. JOYBOY10)">
+                            <button type="button" class="account-save-btn coupon-apply-btn" id="cartCouponApply">Apply</button>
+                        </div>
+                        <div class="coupon-status" id="cartCouponStatus" hidden></div>
+                    </div>
+
+                    <!-- Smart UID / Account Input when relevant items are in cart -->
+                    <div id="cartExtraWrap" hidden>
+                        <label class="order-field-label" id="cartExtraLabel" for="cartExtraInput">Free Fire UID / Account Email (optional)</label>
+                        <input type="text" id="cartExtraInput" class="order-pay-select auth-input" placeholder="e.g. UID or email">
+                    </div>
+
                     <div class="cart-totals">
+                        <div class="cart-total-row" id="cartOrigRow" hidden>
+                            <span>Original</span>
+                            <span class="cart-strike" id="cartOrigText"></span>
+                        </div>
                         <div class="cart-total-row">
-                            <span>Subtotal</span>
+                            <span>Total</span>
                             <strong id="cartSubtotalText">0$ | 0 DT</strong>
                         </div>
                         <div class="cart-total-row cart-bonus-row" id="cartGiftRow" hidden>
@@ -582,7 +813,6 @@
                     </div>
                 </div>
 
-                <!-- Linked Discord Handle for Tickets -->
                 <div class="account-discord-box">
                     <label class="order-field-label" for="accountDiscordHandle">Discord Username (auto-filled in order tickets)</label>
                     <div class="account-handle-row">
@@ -591,7 +821,6 @@
                     </div>
                 </div>
 
-                <!-- Account Tabs -->
                 <div class="account-tabs" role="tablist">
                     <button type="button" class="account-tab active" data-acct-tab="orders">
                         <i class="fas fa-receipt" aria-hidden="true"></i> Orders (<span id="acctOrdersCount">0</span>)
@@ -617,6 +846,13 @@
     <!-- Floating Store Toast -->
     <div class="store-toast" id="storeToast" role="status" aria-live="polite"></div>
 
+    <!-- Floating Quick Discord Support Pill -->
+    <a href="https://discord.gg/jHq6Ye6Qhj" data-discord-link target="_blank" rel="noopener noreferrer" class="floating-support" aria-label="Discord live support">
+        <span class="live-dot" aria-hidden="true"></span>
+        <i class="fab fa-discord" aria-hidden="true"></i>
+        <span>Need Help?</span>
+    </a>
+
     <!-- Footer / Contact -->
     <footer id="contact">
         <div class="footer-inner">
@@ -629,9 +865,43 @@
                     Open Ticket
                 </a>
             </div>
+
+            <div class="footer-columns">
+                <div class="footer-col">
+                    <a href="../index.html" class="footer-logo">JOY<span>BOY</span></a>
+                    <p class="footer-about">Premium editing packs, official AI subscriptions, Free Fire diamonds &amp; Discord Nitro — fast delivery across Tunisia &amp; worldwide.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Quick Links</h5>
+                    <a href="#categories">Categories</a>
+                    <a href="#trending">Best Sellers</a>
+                    <a href="#quality-methods">All Services</a>
+                    <a href="#reviews">Customer Reviews</a>
+                    <a href="#payment">How To Pay</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Popular Services</h5>
+                    <a href="#quality-methods" data-footer-cat="premiere">Premiere Pro Quality</a>
+                    <a href="#quality-methods" data-footer-cat="aftereffects">After Effects FX</a>
+                    <a href="#ai">Gemini, ChatGPT &amp; Claude</a>
+                    <a href="#diamonds">Free Fire Diamonds</a>
+                    <a href="#discord">Discord Nitro &amp; Boosts</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Accepted Payments</h5>
+                    <div class="footer-pay-pills">
+                        <span>D17</span>
+                        <span>Binance</span>
+                        <span>Orange</span>
+                        <span>Ooredoo</span>
+                        <span>Bank</span>
+                        <span>Visa</span>
+                    </div>
+                </div>
+            </div>
+
             <div class="footer-bottom">
-                <a href="../index.html" class="footer-logo">JOY<span>BOY</span></a>
-                <div class="footer-copy">&copy; 2026 JOYBOY &bull; All Rights Reserved</div>
+                <div class="footer-copy">&copy; 2026 JOYBOY STORE &bull; All Rights Reserved</div>
             </div>
         </div>
     </footer>
@@ -642,10 +912,10 @@
     </button>
 
     <!-- Data + Auth + Storefront JavaScript -->
-    <script src="auth-config.js?v=9"></script>
-    <script src="auth.js?v=9"></script>
-    <script src="products-data.js?v=7"></script>
-    <script src="products.js?v=7"></script>
-    <script src="store.js?v=7"></script>
+    <script src="auth-config.js?v=10"></script>
+    <script src="auth.js?v=10"></script>
+    <script src="products-data.js?v=10"></script>
+    <script src="products.js?v=10"></script>
+    <script src="store.js?v=10"></script>
 </body>
 </html>

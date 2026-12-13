@@ -1,16 +1,7 @@
 (function() {
     'use strict';
 
-    // Safe clipboard copy (works on HTTPS, localhost, and file://)
-    function copyTextSafe(text) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            return navigator.clipboard.writeText(text).catch(function() {
-                fallbackCopy(text);
-            });
-        }
-        fallbackCopy(text);
-        return Promise.resolve();
-    }
+    // ── Safe Clipboard Helper ──
     function fallbackCopy(text) {
         try {
             var ta = document.createElement('textarea');
@@ -23,6 +14,17 @@
             document.body.removeChild(ta);
         } catch (e) {}
     }
+
+    function copyTextSafe(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(text).catch(function() {
+                fallbackCopy(text);
+            });
+        }
+        fallbackCopy(text);
+        return Promise.resolve();
+    }
+    window.JBCopyText = copyTextSafe;
 
     // ── Toast Helper ──
     var storeToast = document.getElementById('storeToast');
@@ -37,18 +39,52 @@
         }, 2800);
     };
 
-    // ── Apply Configurable Discord Invite & Announcement ──
+    function formatNum(n) {
+        var r = Math.round(n * 100) / 100;
+        return r % 1 === 0 ? r.toFixed(0) : r.toFixed(2);
+    }
+
+    function formatDualTotal(usd, dt) {
+        var parts = [];
+        if (usd > 0) parts.push(formatNum(usd) + '$');
+        if (dt > 0) parts.push(formatNum(dt) + ' DT');
+        return parts.join(' | ') || '—';
+    }
+
+    // ── Configurable Discord Invite, Announcement & Promo Strip ──
     var authCfg = window.JBAuth ? window.JBAuth.getConfig() : {};
     var discordLinks = document.querySelectorAll('[data-discord-link]');
     var buyUrl = window.JBStore.getBuyUrl();
     for (var dl = 0; dl < discordLinks.length; dl++) {
         discordLinks[dl].href = buyUrl;
     }
+
     var annBar = document.getElementById('storeAnnouncement');
     var annText = document.getElementById('storeAnnouncementText');
     if (annBar && annText && authCfg.storeAnnouncement) {
         annText.textContent = authCfg.storeAnnouncement;
         annBar.hidden = false;
+    }
+
+    var activeCoupons = window.JBStore.loadCoupons ? window.JBStore.loadCoupons() : [];
+    var promoStrip = document.getElementById('promoStrip');
+    var promoStripText = document.getElementById('promoStripText');
+    var promoCopyBtn = document.getElementById('promoCopyBtn');
+    var promoCopyCode = document.getElementById('promoCopyCode');
+    if (promoStrip && activeCoupons.length) {
+        var topCoupon = activeCoupons[0];
+        promoStrip.hidden = false;
+        if (promoStripText) {
+            promoStripText.innerHTML = 'Use promo code <strong></strong> at checkout for <strong>-' + topCoupon.percent + '% OFF</strong>!';
+            promoStripText.querySelector('strong').textContent = topCoupon.code;
+        }
+        if (promoCopyCode) promoCopyCode.textContent = topCoupon.code;
+        if (promoCopyBtn) {
+            promoCopyBtn.addEventListener('click', function() {
+                copyTextSafe(topCoupon.code);
+                window.JBToast('Promo code "' + topCoupon.code + '" copied!');
+            });
+        }
     }
 
     // ── Loading Screen (snappy) ──
@@ -67,22 +103,22 @@
         if (loaderFill) loaderFill.style.width = '100%';
         setTimeout(function() {
             if (loader) loader.classList.add('hidden');
-        }, 220);
+        }, 200);
     }
 
     loadTick = setInterval(function() {
-        loadProgress = Math.min(100, loadProgress + Math.floor(Math.random() * 8) + 6);
+        loadProgress = Math.min(100, loadProgress + Math.floor(Math.random() * 10) + 7);
         if (loaderPercent) loaderPercent.textContent = loadProgress + '%';
         if (loaderFill) loaderFill.style.width = loadProgress + '%';
         if (loadProgress >= 100) finishLoading();
-    }, 28);
+    }, 26);
 
     window.addEventListener('load', function() {
-        setTimeout(finishLoading, 380);
+        setTimeout(finishLoading, 340);
     });
-    setTimeout(finishLoading, 3500);
+    setTimeout(finishLoading, 3000);
 
-    // ── Catalogue Mount ──
+    // ── Mount Full Storefront ──
     var allProducts = window.JBStore.mount(document);
     var visibleCount = 0;
     for (var vc = 0; vc < allProducts.length; vc++) {
@@ -129,7 +165,7 @@
         ctx.fill();
     };
 
-    var count = Math.min(55, Math.floor(window.innerWidth / 22));
+    var count = Math.min(50, Math.floor(window.innerWidth / 24));
     for (var i = 0; i < count; i++) particles.push(new Particle());
 
     function animateParticles() {
@@ -164,13 +200,14 @@
     });
 
     // ── Scroll Reveal ──
-    var revealEls = document.querySelectorAll('.reveal');
     function activateReveals(root) {
         var targets = (root || document).querySelectorAll('.reveal');
         for (var r = 0; r < targets.length; r++) {
             targets[r].classList.add('active');
         }
     }
+
+    var revealEls = document.querySelectorAll('.reveal');
     var revealObserver = null;
     if ('IntersectionObserver' in window) {
         revealObserver = new IntersectionObserver(function(entries) {
@@ -180,7 +217,7 @@
                     revealObserver.unobserve(entries[e].target);
                 }
             }
-        }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+        }, { threshold: 0.01, rootMargin: '120px 0px 120px 0px' });
         for (var rv = 0; rv < revealEls.length; rv++) {
             revealObserver.observe(revealEls[rv]);
         }
@@ -188,13 +225,22 @@
         activateReveals(document);
     }
 
-    // ── Header Scroll & Back to Top ──
+    // ── Header Scroll, Scroll Progress & Back to Top ──
     var header = document.getElementById('header');
     var backToTop = document.getElementById('backToTop');
+    var scrollProgress = document.getElementById('scrollProgress');
+
     window.addEventListener('scroll', function() {
-        header.classList.toggle('scrolled', window.scrollY > 80);
-        backToTop.classList.toggle('visible', window.scrollY > 600);
+        var y = window.scrollY || 0;
+        header.classList.toggle('scrolled', y > 80);
+        backToTop.classList.toggle('visible', y > 600);
+        if (scrollProgress) {
+            var docH = document.documentElement.scrollHeight - window.innerHeight;
+            var pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
+            scrollProgress.style.width = pct + '%';
+        }
     }, { passive: true });
+
     backToTop.addEventListener('click', function() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
@@ -220,6 +266,7 @@
     var filterBtns = document.querySelectorAll('.filter-btn');
     var qualitySections = document.querySelectorAll('.quality');
     var storeSearch = document.getElementById('storeSearch');
+    var quickSearchBtn = document.getElementById('quickSearchBtn');
     var searchClearBtn = document.getElementById('searchClearBtn');
     var storeSort = document.getElementById('storeSort');
     var storeResultsBar = document.getElementById('storeResultsBar');
@@ -312,7 +359,7 @@
                 section.style.display = 'none';
             } else {
                 section.style.display = '';
-                section.style.animation = 'fadeUp 0.4s ease forwards';
+                section.style.animation = 'fadeUp 0.35s ease forwards';
                 activateReveals(section);
             }
         }
@@ -330,14 +377,41 @@
             if (totalVisible === 0) {
                 if (currentFilter === 'favorites' && !query) {
                     storeEmptyTitle.textContent = 'No saved favorites yet';
-                    storeEmptyDesc.textContent = 'Tap the heart icon on any product to save it here for later.';
+                    storeEmptyDesc.textContent = 'Tap the heart icon on any product to save it here.';
                 } else {
                     storeEmptyTitle.textContent = 'No matching products';
-                    storeEmptyDesc.textContent = 'We could not find anything matching "' + storeSearch.value.trim() + '".';
+                    storeEmptyDesc.textContent = 'Nothing matched "' + storeSearch.value.trim() + '".';
                 }
             }
         }
     }
+
+    window.JBSelectCategory = function(catId) {
+        currentFilter = catId || 'all';
+        applyFiltersAndSort();
+        var target = document.getElementById('quality-methods');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    function jumpToSearch() {
+        var sec = document.getElementById('quality-methods');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (storeSearch) {
+            setTimeout(function() {
+                storeSearch.focus();
+                storeSearch.select();
+            }, 250);
+        }
+    }
+
+    if (quickSearchBtn) quickSearchBtn.addEventListener('click', jumpToSearch);
+
+    document.querySelectorAll('[data-footer-cat]').forEach(function(link) {
+        link.addEventListener('click', function(ev) {
+            ev.preventDefault();
+            window.JBSelectCategory(this.getAttribute('data-footer-cat'));
+        });
+    });
 
     function resetAllFilters() {
         currentFilter = 'all';
@@ -366,7 +440,7 @@
     if (resetInline) resetInline.addEventListener('click', resetAllFilters);
     if (resetEmpty) resetEmpty.addEventListener('click', resetAllFilters);
 
-    // ── Currency Display Switcher (persisted) ──
+    // ── Currency Switcher (persisted) ──
     var currBtns = document.querySelectorAll('.curr-btn');
     function setCurrencyView(mode) {
         for (var ci2 = 0; ci2 < currBtns.length; ci2++) {
@@ -385,7 +459,7 @@
         if (savedCurr === 'usd' || savedCurr === 'dt' || savedCurr === 'both') setCurrencyView(savedCurr);
     } catch (e) {}
 
-    // Anchor links unhide filtered sections
+    // Unhide filtered sections when clicking direct anchor links
     var anchorLinks = document.querySelectorAll('a[href="#diamonds"], a[href="#ai"], a[href="#discord"], a[href="#quality-methods"]');
     for (var al = 0; al < anchorLinks.length; al++) {
         anchorLinks[al].addEventListener('click', function() {
@@ -400,60 +474,51 @@
         });
     }
 
-    // ── Image Lightbox ──
+    // ── Image Lightbox Helper (called from Product Detail zoom) ──
     var lightboxKeyHandler = null;
     function closeLightbox(overlay) {
         overlay.classList.remove('active');
-        document.body.style.overflow = '';
         if (lightboxKeyHandler) {
             document.removeEventListener('keydown', lightboxKeyHandler);
             lightboxKeyHandler = null;
         }
         setTimeout(function() {
             if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
-        }, 260);
+        }, 250);
     }
-    var previews = document.querySelectorAll('.preview');
-    for (var pr = 0; pr < previews.length; pr++) {
-        previews[pr].addEventListener('click', function() {
-            var img = this.querySelector('img');
-            if (!img) return;
-            if (lightboxKeyHandler) {
-                document.removeEventListener('keydown', lightboxKeyHandler);
-                lightboxKeyHandler = null;
-            }
-            var overlay = document.createElement('div');
-            overlay.className = 'lightbox';
-            var inner = document.createElement('div');
-            inner.className = 'lightbox-inner';
-            var fullImg = document.createElement('img');
-            fullImg.src = img.src;
-            fullImg.alt = img.alt || '';
-            fullImg.addEventListener('click', function(ev) { ev.stopPropagation(); });
-            var closeBtn = document.createElement('button');
-            closeBtn.className = 'lightbox-close';
-            closeBtn.type = 'button';
-            closeBtn.setAttribute('aria-label', 'Close preview');
-            closeBtn.innerHTML = '<i class="fas fa-times" aria-hidden="true"></i>';
-            inner.appendChild(fullImg);
-            inner.appendChild(closeBtn);
-            overlay.appendChild(inner);
-            document.body.appendChild(overlay);
-            document.body.style.overflow = 'hidden';
-            setTimeout(function() { overlay.classList.add('active'); }, 10);
-            overlay.addEventListener('click', function() { closeLightbox(overlay); });
-            lightboxKeyHandler = function(ev) { if (ev.key === 'Escape') closeLightbox(overlay); };
-            document.addEventListener('keydown', lightboxKeyHandler);
-        });
+
+    function openImageLightbox(src, altText) {
+        if (!src) return;
+        if (lightboxKeyHandler) {
+            document.removeEventListener('keydown', lightboxKeyHandler);
+            lightboxKeyHandler = null;
+        }
+        var overlay = document.createElement('div');
+        overlay.className = 'lightbox';
+        var inner = document.createElement('div');
+        inner.className = 'lightbox-inner';
+        var fullImg = document.createElement('img');
+        fullImg.src = src;
+        fullImg.alt = altText || '';
+        fullImg.addEventListener('click', function(ev) { ev.stopPropagation(); });
+        var closeBtn = document.createElement('button');
+        closeBtn.className = 'lightbox-close';
+        closeBtn.type = 'button';
+        closeBtn.setAttribute('aria-label', 'Close preview');
+        closeBtn.innerHTML = '<i class="fas fa-times" aria-hidden="true"></i>';
+        inner.appendChild(fullImg);
+        inner.appendChild(closeBtn);
+        overlay.appendChild(inner);
+        document.body.appendChild(overlay);
+        setTimeout(function() { overlay.classList.add('active'); }, 10);
+        overlay.addEventListener('click', function() { closeLightbox(overlay); });
+        lightboxKeyHandler = function(ev) { if (ev.key === 'Escape') closeLightbox(overlay); };
+        document.addEventListener('keydown', lightboxKeyHandler);
     }
 
     // ── Recharge Card Fee Calculator (+25%) ──
     var feeAmount = document.getElementById('feeAmount');
     var feeResult = document.getElementById('feeResult');
-    function formatNum(n) {
-        var r = Math.round(n * 100) / 100;
-        return r % 1 === 0 ? r.toFixed(0) : r.toFixed(2);
-    }
     function updateFee() {
         var value = parseFloat(feeAmount.value);
         if (!isFinite(value) || value <= 0) {
@@ -491,6 +556,7 @@
             btns[i].setAttribute('aria-label', active ? 'Remove from favorites' : 'Add to favorites');
             btns[i].innerHTML = '<i class="' + (active ? 'fas' : 'far') + ' fa-heart" aria-hidden="true"></i>';
         }
+        if (currentDetailProduct) syncProductModalFav(currentDetailProduct.id);
         updateCategoryCounts();
         if (currentFilter === 'favorites') applyFiltersAndSort();
     }
@@ -502,6 +568,256 @@
         renderAccountDrawerContent();
         window.JBToast(res.added ? 'Saved to favorites!' : 'Removed from favorites');
     };
+
+    // ══════════════════════════════════════════════════════════
+    // PRODUCT DETAIL / QUICK VIEW MODAL
+    // ══════════════════════════════════════════════════════════
+    var productModal = document.getElementById('productModal');
+    var productModalClose = document.getElementById('productModalClose');
+    var pdMedia = document.getElementById('pdMedia');
+    var pdCategory = document.getElementById('pdCategory');
+    var pdStock = document.getElementById('pdStock');
+    var pdTitle = document.getElementById('pdTitle');
+    var pdDesc = document.getElementById('pdDesc');
+    var pdPriceBox = document.getElementById('pdPriceBox');
+    var pdIncludes = document.getElementById('pdIncludes');
+    var pdQtyRow = document.getElementById('pdQtyRow');
+    var pdQtyDec = document.getElementById('pdQtyDec');
+    var pdQtyInc = document.getElementById('pdQtyInc');
+    var pdQtyVal = document.getElementById('pdQtyVal');
+    var pdBuyNow = document.getElementById('pdBuyNow');
+    var pdBuyText = document.getElementById('pdBuyText');
+    var pdAddToCart = document.getElementById('pdAddToCart');
+    var pdFavBtn = document.getElementById('pdFavBtn');
+    var pdFavText = document.getElementById('pdFavText');
+    var pdShareBtn = document.getElementById('pdShareBtn');
+    var pdRelatedWrap = document.getElementById('pdRelatedWrap');
+    var pdRelatedGrid = document.getElementById('pdRelatedGrid');
+    var currentDetailProduct = null;
+    var currentDetailQty = 1;
+
+    function syncProductModalFav(productId) {
+        if (!pdFavBtn || !pdFavText) return;
+        var favs = window.JBAuth ? window.JBAuth.getWishlist() : [];
+        var active = favs.indexOf(productId) !== -1;
+        pdFavBtn.classList.toggle('active', active);
+        pdFavBtn.querySelector('i').className = (active ? 'fas' : 'far') + ' fa-heart';
+        pdFavText.textContent = active ? 'Saved' : 'Save';
+    }
+
+    window.JBOpenProductModal = function(productId) {
+        var prod = window.JBStore.findById(productId);
+        if (!prod) return;
+        var eff = window.JBStore.getEffectiveProduct(prod);
+        currentDetailProduct = eff;
+        currentDetailQty = 1;
+        pdQtyVal.textContent = '1';
+
+        pdMedia.innerHTML = '';
+        if (eff.image) {
+            var img = document.createElement('img');
+            img.src = eff.image;
+            img.alt = eff.title;
+            img.title = 'Click to zoom';
+            img.addEventListener('click', function() { openImageLightbox(eff.image, eff.title); });
+            pdMedia.appendChild(img);
+            var zoomTag = document.createElement('span');
+            zoomTag.className = 'pd-zoom-hint';
+            zoomTag.innerHTML = '<i class="fas fa-magnifying-glass-plus"></i> Click to zoom';
+            pdMedia.appendChild(zoomTag);
+        } else {
+            var tile = document.createElement('div');
+            tile.className = 'pd-art-box';
+            tile.innerHTML = '<i class="' + eff.icon + '"></i>' +
+                (eff.amount ? '<div class="art-tile-figure">' + eff.amount + '</div>' : '') +
+                (eff.caption ? '<div class="art-tile-caption">' + eff.caption + '</div>' : '');
+            pdMedia.appendChild(tile);
+        }
+
+        pdCategory.textContent = eff.categoryLabel.toUpperCase();
+        pdStock.textContent = eff.outOfStock ? 'Out of Stock' : 'In Stock';
+        pdStock.className = 'pd-stock-pill ' + (eff.outOfStock ? 'oos' : 'in');
+        pdTitle.textContent = eff.title;
+        pdDesc.textContent = eff.desc || 'Premium verified digital service delivered via Discord.';
+
+        pdPriceBox.innerHTML = '';
+        if (eff.isGift) {
+            pdPriceBox.innerHTML = '<span class="pd-price-main gift"><i class="fas fa-gift"></i> Free Bonus Gift (2+ qualities)</span>';
+        } else if (eff.discount) {
+            pdPriceBox.innerHTML =
+                '<span class="pd-price-old"></span>' +
+                '<span class="pd-price-main disc"></span>' +
+                '<span class="pd-save-pill">-' + eff.discount.percent + '%</span>';
+            pdPriceBox.querySelector('.pd-price-old').textContent = eff.rawPrice;
+            pdPriceBox.querySelector('.pd-price-main').textContent = eff.price;
+        } else {
+            pdPriceBox.innerHTML = '<span class="pd-price-main"></span>';
+            pdPriceBox.querySelector('.pd-price-main').textContent = eff.price;
+        }
+
+        pdIncludes.innerHTML = '';
+        var inc = window.JBStore.getCategoryIncludes(eff.category);
+        for (var i = 0; i < inc.length; i++) {
+            var li = document.createElement('li');
+            li.innerHTML = '<i class="fas fa-check-circle" aria-hidden="true"></i> <span></span>';
+            li.querySelector('span').textContent = inc[i];
+            pdIncludes.appendChild(li);
+        }
+
+        var disableBuy = eff.outOfStock;
+        pdQtyRow.hidden = eff.isGift || disableBuy;
+        pdAddToCart.hidden = eff.isGift || disableBuy;
+        pdBuyNow.disabled = disableBuy;
+        pdBuyText.textContent = disableBuy ? 'Sold Out' : (eff.isGift ? 'Claim Free Gift' : 'Buy Now');
+
+        syncProductModalFav(eff.id);
+
+        /* Related items */
+        var related = window.JBStore.getRelatedProducts(eff.id, 3);
+        pdRelatedGrid.innerHTML = '';
+        pdRelatedWrap.hidden = related.length === 0;
+        for (var r = 0; r < related.length; r++) {
+            (function(relProd) {
+                var relEff = window.JBStore.getEffectiveProduct(relProd);
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'pd-related-card';
+                btn.innerHTML = '<strong></strong><span></span>';
+                btn.querySelector('strong').textContent = relEff.title;
+                btn.querySelector('span').textContent = relEff.price;
+                btn.addEventListener('click', function() {
+                    window.JBOpenProductModal(relProd.id);
+                });
+                pdRelatedGrid.appendChild(btn);
+            })(related[r]);
+        }
+
+        productModal.classList.add('active');
+        productModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    };
+
+    function closeProductModal() {
+        productModal.classList.remove('active');
+        productModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    productModalClose.addEventListener('click', closeProductModal);
+    productModal.addEventListener('click', function(ev) {
+        if (ev.target === productModal) closeProductModal();
+    });
+    pdQtyDec.addEventListener('click', function() {
+        currentDetailQty = Math.max(1, currentDetailQty - 1);
+        pdQtyVal.textContent = String(currentDetailQty);
+    });
+    pdQtyInc.addEventListener('click', function() {
+        currentDetailQty = Math.min(20, currentDetailQty + 1);
+        pdQtyVal.textContent = String(currentDetailQty);
+    });
+    pdAddToCart.addEventListener('click', function() {
+        if (!currentDetailProduct) return;
+        window.JBAddToCart(currentDetailProduct.id, currentDetailQty);
+        closeProductModal();
+        openCartDrawer();
+    });
+    pdBuyNow.addEventListener('click', function() {
+        if (!currentDetailProduct || currentDetailProduct.outOfStock) return;
+        var item = currentDetailProduct;
+        var qty = currentDetailQty;
+        closeProductModal();
+        if (qty > 1 && !item.isGift) {
+            window.JBAddToCart(item.id, qty);
+            openCartDrawer();
+            return;
+        }
+        window.JBOpenOrderModal({
+            id: item.id,
+            title: item.title,
+            category: item.categoryLabel,
+            categoryId: item.category,
+            price: item.price,
+            isGift: item.isGift
+        });
+    });
+    pdFavBtn.addEventListener('click', function() {
+        if (currentDetailProduct) window.JBToggleWishlist(currentDetailProduct.id);
+    });
+    pdShareBtn.addEventListener('click', function() {
+        if (!currentDetailProduct) return;
+        var shareUrl = window.location.origin + window.location.pathname + '?product=' + encodeURIComponent(currentDetailProduct.id);
+        copyTextSafe(shareUrl);
+        window.JBToast('Product link copied!');
+    });
+
+    // ══════════════════════════════════════════════════════════
+    // CUSTOMER REVIEWS MODAL
+    // ══════════════════════════════════════════════════════════
+    var reviewModal = document.getElementById('reviewModal');
+    var reviewModalClose = document.getElementById('reviewModalClose');
+    var openReviewModalBtn = document.getElementById('openReviewModalBtn');
+    var reviewForm = document.getElementById('reviewForm');
+    var revAuthor = document.getElementById('revAuthor');
+    var revProduct = document.getElementById('revProduct');
+    var revText = document.getElementById('revText');
+    var revError = document.getElementById('revError');
+    var starPickBtns = document.querySelectorAll('.star-pick');
+    var selectedStars = 5;
+
+    function syncStarPicker() {
+        for (var i = 0; i < starPickBtns.length; i++) {
+            var val = parseInt(starPickBtns[i].getAttribute('data-star'), 10);
+            starPickBtns[i].classList.toggle('active', val <= selectedStars);
+        }
+    }
+    for (var sp = 0; sp < starPickBtns.length; sp++) {
+        starPickBtns[sp].addEventListener('click', function() {
+            selectedStars = parseInt(this.getAttribute('data-star'), 10) || 5;
+            syncStarPicker();
+        });
+    }
+
+    function openReviewModal() {
+        var u = window.JBAuth ? window.JBAuth.getUser() : null;
+        revAuthor.value = u ? (u.handle || u.name || '') : '';
+        revProduct.value = '';
+        revText.value = '';
+        revError.textContent = '';
+        selectedStars = 5;
+        syncStarPicker();
+        reviewModal.classList.add('active');
+        reviewModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        (revAuthor.value ? revProduct : revAuthor).focus();
+    }
+
+    function closeReviewModal() {
+        reviewModal.classList.remove('active');
+        reviewModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    if (openReviewModalBtn) openReviewModalBtn.addEventListener('click', openReviewModal);
+    if (reviewModalClose) reviewModalClose.addEventListener('click', closeReviewModal);
+    if (reviewModal) {
+        reviewModal.addEventListener('click', function(ev) {
+            if (ev.target === reviewModal) closeReviewModal();
+        });
+    }
+    if (reviewForm) {
+        reviewForm.addEventListener('submit', function(ev) {
+            ev.preventDefault();
+            var author = revAuthor.value.trim();
+            var prod = revProduct.value.trim() || 'JOYBOY Store';
+            var txt = revText.value.trim();
+            if (!author) { revError.textContent = 'Enter your name or Discord username.'; revAuthor.focus(); return; }
+            if (txt.length < 6) { revError.textContent = 'Write a short review (at least 6 characters).'; revText.focus(); return; }
+            window.JBStore.addUserReview({ author: author, product: prod, payment: 'Verified Client', rating: selectedStars, text: txt });
+            window.JBStore.mountReviews(document);
+            closeReviewModal();
+            window.JBToast('Thank you! Your review is live.');
+        });
+    }
 
     // ══════════════════════════════════════════════════════════
     // CUSTOMER AUTH (GOOGLE & DISCORD) + ACCOUNT DRAWER
@@ -670,7 +986,7 @@
         if (val && val.charAt(0) !== '@') val = '@' + val;
         accountDiscordHandle.value = val;
         window.JBAuth.updateUserProfile({ handle: val });
-        window.JBToast('Discord username saved for your tickets!');
+        window.JBToast('Discord username saved!');
     });
 
     document.getElementById('accountSignOutBtn').addEventListener('click', function() {
@@ -692,12 +1008,11 @@
         accountSub.textContent = user.email || user.handle || 'Signed in';
         accountDiscordHandle.value = user.handle || '';
 
-        /* Orders */
         var orders = window.JBAuth.getOrders();
         acctOrdersCount.textContent = String(orders.length);
         acctTabOrders.innerHTML = '';
         if (!orders.length) {
-            acctTabOrders.innerHTML = '<div class="drawer-empty"><i class="fas fa-receipt"></i><p>No orders yet. Copy a ticket from any product or cart to see it here.</p></div>';
+            acctTabOrders.innerHTML = '<div class="drawer-empty"><i class="fas fa-receipt"></i><p>No orders yet.</p></div>';
         } else {
             for (var oi = 0; oi < orders.length; oi++) {
                 (function(ord) {
@@ -723,7 +1038,6 @@
             }
         }
 
-        /* Favorites */
         var favIds = window.JBAuth.getWishlist();
         acctFavsCount.textContent = String(favIds.length);
         acctTabFavorites.innerHTML = '';
@@ -733,7 +1047,7 @@
             if (found && !found.hidden) validFavs.push(found);
         }
         if (!validFavs.length) {
-            acctTabFavorites.innerHTML = '<div class="drawer-empty"><i class="far fa-heart"></i><p>No saved items yet. Tap the heart icon on any product to bookmark it.</p></div>';
+            acctTabFavorites.innerHTML = '<div class="drawer-empty"><i class="far fa-heart"></i><p>No saved items yet.</p></div>';
         } else {
             for (var vj = 0; vj < validFavs.length; vj++) {
                 (function(prod) {
@@ -749,11 +1063,11 @@
                     row.querySelector('strong').textContent = eff.title;
                     row.querySelector('span').textContent = eff.price;
                     var addBtn = row.querySelector('.add');
-                    if (eff.isGift) {
+                    if (eff.isGift || eff.outOfStock) {
                         addBtn.hidden = true;
                     } else {
                         addBtn.addEventListener('click', function() {
-                            window.JBAddToCart(prod.id);
+                            window.JBAddToCart(prod.id, 1);
                         });
                     }
                     row.querySelector('.rem').addEventListener('click', function() {
@@ -813,13 +1127,13 @@
             else openAuthModal();
         });
     }
-
     window.JBAuth.onChange(renderAuthHeader);
 
     // ══════════════════════════════════════════════════════════
-    // MULTI-ITEM SHOPPING CART + AUTOMATIC V5 GIFT TRACKER
+    // MULTI-ITEM SHOPPING CART + V5 GIFT TRACKER + COUPONS
     // ══════════════════════════════════════════════════════════
     var cart = window.JBAuth ? window.JBAuth.getCart() : [];
+    var cartCoupon = null;
     var cartToggleBtn = document.getElementById('cartToggleBtn');
     var mobileCartBtn = document.getElementById('mobileCartBtn');
     var cartBadge = document.getElementById('cartBadge');
@@ -828,11 +1142,19 @@
     var cartDrawerClose = document.getElementById('cartDrawerClose');
     var cartItemsList = document.getElementById('cartItemsList');
     var cartCheckoutBox = document.getElementById('cartCheckoutBox');
+    var cartOrigRow = document.getElementById('cartOrigRow');
+    var cartOrigText = document.getElementById('cartOrigText');
     var cartSubtotalText = document.getElementById('cartSubtotalText');
     var cartGiftRow = document.getElementById('cartGiftRow');
     var v5GiftTracker = document.getElementById('v5GiftTracker');
     var v5GiftLabel = document.getElementById('v5GiftLabel');
     var v5GiftFill = document.getElementById('v5GiftFill');
+    var cartCouponInput = document.getElementById('cartCouponInput');
+    var cartCouponApply = document.getElementById('cartCouponApply');
+    var cartCouponStatus = document.getElementById('cartCouponStatus');
+    var cartExtraWrap = document.getElementById('cartExtraWrap');
+    var cartExtraLabel = document.getElementById('cartExtraLabel');
+    var cartExtraInput = document.getElementById('cartExtraInput');
     var cartPaySelect = document.getElementById('cartPaySelect');
     var cartPayInfo = document.getElementById('cartPayInfo');
     var cartTicketMsg = document.getElementById('cartTicketMsg');
@@ -846,33 +1168,43 @@
 
     function getCartTotals() {
         var totalQty = 0;
-        var totalUsd = 0;
-        var totalDt = 0;
+        var origUsd = 0;
+        var origDt = 0;
         var qualityQty = 0;
+        var needsUid = false;
+        var needsAccount = false;
         var resolved = [];
         var safeCart = Array.isArray(cart) ? cart : [];
 
         for (var i = 0; i < safeCart.length; i++) {
             var p = window.JBStore.findById(safeCart[i].id);
-            if (!p || p.hidden) continue;
+            if (!p || p.hidden || p.outOfStock) continue;
             var eff = window.JBStore.getEffectiveProduct(p);
             var qty = Math.max(1, parseInt(safeCart[i].qty, 10) || 1);
             totalQty += qty;
-            totalUsd += eff.usd * qty;
-            totalDt += eff.dt * qty;
-            if (p.category === 'premiere' || p.category === 'aftereffects') {
-                qualityQty += qty;
-            }
+            origUsd += eff.usd * qty;
+            origDt += eff.dt * qty;
+            if (p.category === 'premiere' || p.category === 'aftereffects') qualityQty += qty;
+            if (p.category === 'diamond') needsUid = true;
+            if (p.category === 'ai' || p.category === 'discord') needsAccount = true;
             resolved.push({ product: p, eff: eff, qty: qty });
         }
+
+        var factor = (cartCoupon && cartCoupon.percent > 0) ? (1 - cartCoupon.percent / 100) : 1;
+        var finalUsd = Math.round(origUsd * factor * 100) / 100;
+        var finalDt = Math.round(origDt * factor * 100) / 100;
 
         return {
             items: resolved,
             totalQty: totalQty,
-            totalUsd: Math.round(totalUsd * 100) / 100,
-            totalDt: Math.round(totalDt * 100) / 100,
+            origUsd: Math.round(origUsd * 100) / 100,
+            origDt: Math.round(origDt * 100) / 100,
+            totalUsd: finalUsd,
+            totalDt: finalDt,
             qualityQty: qualityQty,
-            v5Unlocked: qualityQty >= 2
+            v5Unlocked: qualityQty >= 2,
+            needsUid: needsUid,
+            needsAccount: needsAccount
         };
     }
 
@@ -915,7 +1247,7 @@
                 feeBox.className = 'order-pay-fee-alert';
                 feeBox.textContent = '+25% recharge fee applies: Buy a recharge card of ' + cardAmt;
                 cartPayInfo.appendChild(feeBox);
-                feeNote = ' (Recharge card with +25% fee: ' + cardAmt + ')';
+                feeNote = ' (Recharge card +25% fee: ' + cardAmt + ')';
             }
         }
 
@@ -928,15 +1260,18 @@
             itemLines.push('  - 1x V5 Quality Method (FREE BONUS GIFT)');
         }
 
-        var totalStr = (totals.totalUsd > 0 ? formatNum(totals.totalUsd) + '$' : '') +
-            (totals.totalUsd > 0 && totals.totalDt > 0 ? ' | ' : '') +
-            (totals.totalDt > 0 ? formatNum(totals.totalDt) + ' DT' : '');
+        var totalStr = formatDualTotal(totals.totalUsd, totals.totalDt);
+        var couponLine = cartCoupon ? ('\n• Promo Code: ' + cartCoupon.code + ' (-' + cartCoupon.percent + '%)') : '';
+        var extraVal = cartExtraInput ? cartExtraInput.value.trim() : '';
+        var extraLine = extraVal ? ('\n• Delivery Info (UID/Account): ' + extraVal) : '';
 
         cartTicketMsg.value =
             'Hello JOYBOY! I would like to place an order:\n' +
-            itemLines.join('\n') + '\n' +
-            '• Total: ' + (totalStr || 'See items') + feeNote + '\n' +
+            itemLines.join('\n') +
+            couponLine + '\n' +
+            '• Total: ' + totalStr + feeNote + '\n' +
             '• Payment Method: ' + (chosen ? chosen.title : 'Discord Ticket') +
+            extraLine +
             formatCustomerTicketLine();
     }
 
@@ -950,7 +1285,6 @@
         }
         if (mobileCartCount) mobileCartCount.textContent = String(totals.totalQty);
 
-        /* Update card add-to-cart visual state */
         var cartBtns = document.querySelectorAll('.add-cart-btn');
         for (var b = 0; b < cartBtns.length; b++) {
             var cid = cartBtns[b].getAttribute('data-cart-add');
@@ -964,7 +1298,6 @@
                 : '<i class="fas fa-cart-plus" aria-hidden="true"></i>';
         }
 
-        /* V5 Gift Tracker */
         if (totals.qualityQty > 0) {
             v5GiftTracker.hidden = false;
             v5GiftTracker.classList.toggle('unlocked', totals.v5Unlocked);
@@ -982,12 +1315,22 @@
             cartItemsList.innerHTML =
                 '<div class="drawer-empty">' +
                 '<i class="fas fa-shopping-bag"></i>' +
-                '<p>Your cart is empty. Add products to bundle them in one Discord ticket — buy 2+ quality methods to get V5 free!</p>' +
+                '<p>Your cart is empty. Add products to bundle them in one ticket — buy 2+ quality methods to get V5 free!</p>' +
                 '</div>';
             return;
         }
 
         cartCheckoutBox.hidden = false;
+
+        if (cartExtraWrap) {
+            var showExtra = totals.needsUid || totals.needsAccount;
+            cartExtraWrap.hidden = !showExtra;
+            if (showExtra && cartExtraLabel) {
+                cartExtraLabel.textContent = totals.needsUid && totals.needsAccount
+                    ? 'Free Fire UID & Account Email (optional)'
+                    : (totals.needsUid ? 'Free Fire Player UID (optional)' : 'Target Account Email / Discord (optional)');
+            }
+        }
 
         for (var i = 0; i < totals.items.length; i++) {
             (function(entry) {
@@ -1005,23 +1348,20 @@
                 row.querySelector('.cart-item-info span').textContent = entry.eff.price;
                 row.querySelector('.qty-val').textContent = String(entry.qty);
 
-                row.querySelector('.dec').addEventListener('click', function() {
-                    updateCartQty(entry.product.id, -1);
-                });
-                row.querySelector('.inc').addEventListener('click', function() {
-                    updateCartQty(entry.product.id, 1);
-                });
-                row.querySelector('.del').addEventListener('click', function() {
-                    removeFromCart(entry.product.id);
-                });
+                row.querySelector('.dec').addEventListener('click', function() { updateCartQty(entry.product.id, -1); });
+                row.querySelector('.inc').addEventListener('click', function() { updateCartQty(entry.product.id, 1); });
+                row.querySelector('.del').addEventListener('click', function() { removeFromCart(entry.product.id); });
                 cartItemsList.appendChild(row);
             })(totals.items[i]);
         }
 
-        var totalStr = (totals.totalUsd > 0 ? formatNum(totals.totalUsd) + '$' : '') +
-            (totals.totalUsd > 0 && totals.totalDt > 0 ? ' | ' : '') +
-            (totals.totalDt > 0 ? formatNum(totals.totalDt) + ' DT' : '');
-        cartSubtotalText.textContent = totalStr || '—';
+        if (cartCoupon && (totals.origUsd !== totals.totalUsd || totals.origDt !== totals.totalDt)) {
+            cartOrigRow.hidden = false;
+            cartOrigText.textContent = formatDualTotal(totals.origUsd, totals.origDt);
+        } else {
+            cartOrigRow.hidden = true;
+        }
+        cartSubtotalText.textContent = formatDualTotal(totals.totalUsd, totals.totalDt);
         cartGiftRow.hidden = !totals.v5Unlocked;
 
         if (!cartPaySelect.options.length) populatePaymentSelect(cartPaySelect);
@@ -1048,15 +1388,16 @@
         renderCartDrawer();
     }
 
-    window.JBAddToCart = function(productId) {
+    window.JBAddToCart = function(productId, qtyToAdd) {
         var prod = window.JBStore.findById(productId);
-        if (!prod) return;
+        if (!prod || prod.outOfStock) return;
+        var addN = Math.max(1, parseInt(qtyToAdd, 10) || 1);
         var existing = null;
         for (var i = 0; i < cart.length; i++) {
             if (cart[i].id === productId) { existing = cart[i]; break; }
         }
-        if (existing) existing.qty = (parseInt(existing.qty, 10) || 1) + 1;
-        else cart.push({ id: productId, qty: 1 });
+        if (existing) existing.qty = (parseInt(existing.qty, 10) || 1) + addN;
+        else cart.push({ id: productId, qty: addN });
         persistCart();
         renderCartDrawer();
         window.JBToast('Added "' + prod.title + '" to cart');
@@ -1087,11 +1428,42 @@
     cartDrawerBackdrop.addEventListener('click', function(ev) {
         if (ev.target === cartDrawerBackdrop) closeCartDrawer();
     });
-    cartPaySelect.addEventListener('change', function() {
-        renderCartPayAndTicket(getCartTotals());
-    });
+    cartPaySelect.addEventListener('change', function() { renderCartPayAndTicket(getCartTotals()); });
+    if (cartExtraInput) {
+        cartExtraInput.addEventListener('input', function() { renderCartPayAndTicket(getCartTotals()); });
+    }
+
+    if (cartCouponApply) {
+        cartCouponApply.addEventListener('click', function() {
+            var raw = (cartCouponInput.value || '').trim();
+            if (!raw) {
+                cartCoupon = null;
+                cartCouponStatus.hidden = true;
+                renderCartDrawer();
+                return;
+            }
+            var found = window.JBStore.validateCoupon(raw);
+            cartCouponStatus.hidden = false;
+            if (!found) {
+                cartCoupon = null;
+                cartCouponStatus.className = 'coupon-status err';
+                cartCouponStatus.textContent = 'Invalid or expired promo code.';
+                renderCartDrawer();
+                return;
+            }
+            cartCoupon = found;
+            cartCouponStatus.className = 'coupon-status ok';
+            cartCouponStatus.textContent = 'Applied ' + found.code + ' (-' + found.percent + '% OFF)!';
+            renderCartDrawer();
+            window.JBToast('Promo ' + found.code + ' applied (-' + found.percent + '%)!');
+        });
+    }
+
     cartClearBtn.addEventListener('click', function() {
         cart = [];
+        cartCoupon = null;
+        if (cartCouponInput) cartCouponInput.value = '';
+        if (cartCouponStatus) cartCouponStatus.hidden = true;
         persistCart();
         renderCartDrawer();
         window.JBToast('Cart cleared');
@@ -1112,7 +1484,7 @@
             ticket: msg
         });
         cartCopyBtnText.textContent = 'Copied! Opening Discord...';
-        window.JBToast('Order ticket copied & saved to history!');
+        window.JBToast('Order ticket copied & saved!');
         setTimeout(function() {
             window.open(window.JBStore.getBuyUrl(), '_blank', 'noopener,noreferrer');
             cartCopyBtnText.textContent = 'Copy Order & Open Discord';
@@ -1130,6 +1502,13 @@
     var orderProdPrice = document.getElementById('orderProdPrice');
     var orderAccountRow = document.getElementById('orderAccountRow');
     var orderAccountText = document.getElementById('orderAccountText');
+    var orderExtraWrap = document.getElementById('orderExtraWrap');
+    var orderExtraLabel = document.getElementById('orderExtraLabel');
+    var orderExtraInput = document.getElementById('orderExtraInput');
+    var orderCouponWrap = document.getElementById('orderCouponWrap');
+    var orderCouponInput = document.getElementById('orderCouponInput');
+    var orderCouponApply = document.getElementById('orderCouponApply');
+    var orderCouponStatus = document.getElementById('orderCouponStatus');
     var orderPaySelect = document.getElementById('orderPaySelect');
     var orderPayInfo = document.getElementById('orderPayInfo');
     var orderTicketMsg = document.getElementById('orderTicketMsg');
@@ -1137,6 +1516,7 @@
     var orderCopyBtnText = document.getElementById('orderCopyBtnText');
     var orderMoveToCart = document.getElementById('orderMoveToCart');
     var currentOrderItem = null;
+    var orderCoupon = null;
 
     function extractDtAmount(priceStr) {
         var raw = String(priceStr || '');
@@ -1153,6 +1533,12 @@
         } else {
             orderAccountRow.hidden = true;
         }
+
+        var displayPrice = currentOrderItem.price;
+        if (!currentOrderItem.isGift && orderCoupon && orderCoupon.percent > 0) {
+            displayPrice = window.JBStore.applyDiscountToPrice(currentOrderItem.price, orderCoupon.percent);
+        }
+        orderProdPrice.textContent = displayPrice;
 
         var payments = window.JBStore.loadPayments();
         var selectedId = orderPaySelect.value;
@@ -1171,32 +1557,61 @@
             detailLine.querySelector('strong').textContent = chosen.detail || chosen.title;
             orderPayInfo.appendChild(detailLine);
 
-            var dtVal = extractDtAmount(currentOrderItem.price);
+            var dtVal = extractDtAmount(displayPrice);
             if (chosen.fee && /25%/.test(chosen.fee) && dtVal > 0) {
                 var feeFormatted = formatNum(dtVal * 1.25) + ' DT';
                 var feeBox = document.createElement('div');
                 feeBox.className = 'order-pay-fee-alert';
                 feeBox.textContent = '+25% recharge fee applies: Buy a recharge card of ' + feeFormatted;
                 orderPayInfo.appendChild(feeBox);
-                feeNoteText = ' (Recharge card with +25% fee: ' + feeFormatted + ')';
+                feeNoteText = ' (Recharge card +25% fee: ' + feeFormatted + ')';
             }
         }
 
         var payLabel = chosen ? chosen.title : 'Discord Ticket';
+        var couponLine = (!currentOrderItem.isGift && orderCoupon) ? ('\n• Promo Code: ' + orderCoupon.code + ' (-' + orderCoupon.percent + '%)') : '';
+        var extraVal = orderExtraInput ? orderExtraInput.value.trim() : '';
+        var extraLine = extraVal ? ('\n• ' + (currentOrderItem.categoryId === 'diamond' ? 'Free Fire UID' : 'Target Account') + ': ' + extraVal) : '';
+
         orderTicketMsg.value =
             'Hello JOYBOY! I would like to order:\n' +
             '• Product: ' + currentOrderItem.title + ' (' + currentOrderItem.category + ')\n' +
-            '• Price: ' + currentOrderItem.price + feeNoteText + '\n' +
+            '• Price: ' + displayPrice + feeNoteText +
+            couponLine + '\n' +
             '• Payment Method: ' + payLabel +
+            extraLine +
             formatCustomerTicketLine();
     }
 
     window.JBOpenOrderModal = function(item) {
         currentOrderItem = item;
+        orderCoupon = null;
+        if (orderCouponInput) orderCouponInput.value = '';
+        if (orderCouponStatus) orderCouponStatus.hidden = true;
+        if (orderCouponWrap) orderCouponWrap.hidden = !!item.isGift;
+
         orderProdName.textContent = item.title;
         orderProdCat.textContent = item.category;
         orderProdPrice.textContent = item.price;
         orderMoveToCart.hidden = !!item.isGift;
+
+        var needsExtra = item.categoryId === 'diamond' || item.categoryId === 'ai' || item.categoryId === 'discord';
+        if (orderExtraWrap) {
+            orderExtraWrap.hidden = !needsExtra;
+            if (needsExtra) {
+                var u = window.JBAuth ? window.JBAuth.getUser() : null;
+                if (item.categoryId === 'diamond') {
+                    orderExtraLabel.textContent = 'Free Fire Player UID (optional)';
+                    orderExtraInput.placeholder = 'e.g. 2489103745';
+                    orderExtraInput.value = '';
+                } else {
+                    orderExtraLabel.textContent = 'Target Account Email / Discord (optional)';
+                    orderExtraInput.placeholder = 'email@gmail.com or @discord';
+                    orderExtraInput.value = u ? (item.categoryId === 'discord' ? (u.handle || '') : (u.email || '')) : '';
+                }
+            }
+        }
+
         populatePaymentSelect(orderPaySelect);
         refreshOrderModalDetails();
         orderModal.classList.add('active');
@@ -1211,6 +1626,33 @@
     }
 
     orderPaySelect.addEventListener('change', refreshOrderModalDetails);
+    if (orderExtraInput) orderExtraInput.addEventListener('input', refreshOrderModalDetails);
+    if (orderCouponApply) {
+        orderCouponApply.addEventListener('click', function() {
+            var raw = (orderCouponInput.value || '').trim();
+            if (!raw) {
+                orderCoupon = null;
+                orderCouponStatus.hidden = true;
+                refreshOrderModalDetails();
+                return;
+            }
+            var found = window.JBStore.validateCoupon(raw);
+            orderCouponStatus.hidden = false;
+            if (!found) {
+                orderCoupon = null;
+                orderCouponStatus.className = 'coupon-status err';
+                orderCouponStatus.textContent = 'Invalid promo code.';
+                refreshOrderModalDetails();
+                return;
+            }
+            orderCoupon = found;
+            orderCouponStatus.className = 'coupon-status ok';
+            orderCouponStatus.textContent = 'Applied ' + found.code + ' (-' + found.percent + '% OFF)!';
+            refreshOrderModalDetails();
+            window.JBToast('Promo ' + found.code + ' applied!');
+        });
+    }
+
     orderModalClose.addEventListener('click', closeOrderModal);
     orderModal.addEventListener('click', function(e) {
         if (e.target === orderModal) closeOrderModal();
@@ -1218,7 +1660,7 @@
 
     orderMoveToCart.addEventListener('click', function() {
         if (!currentOrderItem || !currentOrderItem.id) return;
-        window.JBAddToCart(currentOrderItem.id);
+        window.JBAddToCart(currentOrderItem.id, 1);
         closeOrderModal();
         openCartDrawer();
     });
@@ -1230,7 +1672,7 @@
             var payOpt = orderPaySelect.options[orderPaySelect.selectedIndex];
             window.JBAuth.addOrder({
                 summary: '1x ' + currentOrderItem.title,
-                total: currentOrderItem.price,
+                total: orderProdPrice.textContent,
                 payment: payOpt ? payOpt.textContent.split('—')[0].trim() : 'Discord',
                 ticket: msg
             });
@@ -1244,22 +1686,32 @@
         }, 420);
     });
 
-    // Escape key closes whichever modal/drawer/menu is open
+    // ── Global Keyboard Shortcuts (Escape & '/' Search) ──
     document.addEventListener('keydown', function(e) {
-        if (e.key !== 'Escape') return;
-        if (mobileNav.classList.contains('open')) setMobileMenu(false);
-        if (orderModal.classList.contains('active')) closeOrderModal();
-        if (authModal.classList.contains('active')) closeAuthModal();
-        if (cartDrawerBackdrop.classList.contains('active')) closeCartDrawer();
-        if (accountDrawerBackdrop.classList.contains('active')) closeAccountDrawer();
+        if (e.key === 'Escape') {
+            if (mobileNav.classList.contains('open')) setMobileMenu(false);
+            if (productModal.classList.contains('active')) closeProductModal();
+            if (reviewModal.classList.contains('active')) closeReviewModal();
+            if (orderModal.classList.contains('active')) closeOrderModal();
+            if (authModal.classList.contains('active')) closeAuthModal();
+            if (cartDrawerBackdrop.classList.contains('active')) closeCartDrawer();
+            if (accountDrawerBackdrop.classList.contains('active')) closeAccountDrawer();
+            return;
+        }
+        if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+            var tag = (document.activeElement && document.activeElement.tagName) || '';
+            if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+                e.preventDefault();
+                jumpToSearch();
+            }
+        }
     });
 
-    // Initial UI sync (runs after every module, DOM ref & listener is ready)
+    // ── Initial UI Sync + OAuth Callback + Deep Links ──
     renderAuthHeader(window.JBAuth.getUser());
     updateCategoryCounts();
     renderCartDrawer();
 
-    // Handle live Google / Discord OAuth redirect return
     window.JBAuth.handleOAuthCallback().then(function(res) {
         if (!res || !res.handled) return;
         if (res.ok && res.user) {
@@ -1268,4 +1720,16 @@
             window.JBToast(res.error, true);
         }
     });
+
+    // Deep links: ?product=<id> or ?cat=<category>
+    try {
+        var qs = new URLSearchParams(window.location.search);
+        var deepProd = qs.get('product');
+        var deepCat = qs.get('cat');
+        if (deepProd && window.JBStore.findById(deepProd)) {
+            setTimeout(function() { window.JBOpenProductModal(deepProd); }, 350);
+        } else if (deepCat) {
+            setTimeout(function() { window.JBSelectCategory(deepCat); }, 350);
+        }
+    } catch (e) {}
 })();

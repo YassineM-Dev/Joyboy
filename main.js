@@ -87,17 +87,17 @@
     }
 
     loadTick = setInterval(function() {
-        loadProgress = Math.min(100, loadProgress + Math.floor(Math.random() * 5) + 3);
+        loadProgress = Math.min(100, loadProgress + Math.floor(Math.random() * 9) + 6);
         if (loaderPercent) loaderPercent.textContent = loadProgress + '%';
         if (loaderFill) loaderFill.style.width = loadProgress + '%';
         if (loadProgress >= 100) finishLoading();
-    }, 35);
+    }, 28);
 
     window.addEventListener('load', function() {
-        setTimeout(finishLoading, 1200);
+        setTimeout(finishLoading, 420);
     });
     // Hard safety net: a slow or broken asset must never lock the page behind the loader
-    setTimeout(finishLoading, 6000);
+    setTimeout(finishLoading, 3500);
 
     // ── Particle System ──
     var canvas = document.getElementById('particles');
