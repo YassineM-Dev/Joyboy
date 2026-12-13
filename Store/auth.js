@@ -18,7 +18,8 @@ window.JBAuth = (function () {
             googleClientId: String(raw.googleClientId || '').trim(),
             discordClientId: String(raw.discordClientId || '').trim(),
             discordInviteUrl: String(raw.discordInviteUrl || 'https://discord.gg/jHq6Ye6Qhj').trim(),
-            storeAnnouncement: String(raw.storeAnnouncement || '').trim()
+            storeAnnouncement: String(raw.storeAnnouncement || '').trim(),
+            firebaseDbUrl: String(raw.firebaseDbUrl || '').trim().replace(/\/+$/, '')
         };
     }
 
@@ -82,9 +83,48 @@ window.JBAuth = (function () {
         }
     }
 
+    function syncAccountRecord(user) {
+        if (!user || !user.id) return;
+        var payload = {
+            id: String(user.id).slice(0, 120),
+            provider: user.provider === 'discord' ? 'discord' : 'google',
+            name: String(user.name || '').slice(0, 120),
+            handle: String(user.handle || '').slice(0, 120),
+            email: String(user.email || '').slice(0, 160),
+            avatar: String(user.avatar || '').slice(0, 500),
+            verified: !!user.verified,
+            signedInAt: user.signedInAt || new Date().toISOString(),
+            lastSeenAt: new Date().toISOString(),
+            ordersCount: getOrders().length
+        };
+
+        var cfg = getConfig();
+        if (cfg.firebaseDbUrl && /^https:\/\//i.test(cfg.firebaseDbUrl)) {
+            var safeKey = payload.id.replace(/[.#$\[\]\/]/g, '_');
+            try {
+                fetch(cfg.firebaseDbUrl + '/accounts/' + encodeURIComponent(safeKey) + '.json', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                }).catch(function () {});
+            } catch (e) {}
+        }
+
+        if (isHttpOrigin() && (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')) {
+            try {
+                fetch('/api/public/account-sync', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                }).catch(function () {});
+            } catch (e) {}
+        }
+    }
+
     function saveUser(user) {
         try { window.localStorage.setItem(USER_KEY, JSON.stringify(user)); } catch (e) {}
         mergeGuestWishlist(user);
+        syncAccountRecord(user);
         notify(user);
         return user;
     }
@@ -391,6 +431,8 @@ window.JBAuth = (function () {
         list.unshift(entry);
         if (list.length > 30) list = list.slice(0, 30);
         writeJson(ORDERS_PREFIX + ownerId(), list);
+        var current = getUser();
+        if (current) syncAccountRecord(current);
         return entry;
     }
 
